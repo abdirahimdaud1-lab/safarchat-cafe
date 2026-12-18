@@ -11,7 +11,7 @@ const A = {
   prodOrder: el => { closeAll(); go('order'); openProduct(el.dataset.id); },
   prod: el => openProduct(el.dataset.id),
   quick: el => needStore(() => { const p = PBY[el.dataset.id]; if (!p || p.available === false) return toast('Sold out today'); addToCart(defaultSel(p)); toast(`${p.name} added`); }),
-  startMode: el => { closeAll(); go('order'); if (!S.store) openStorePicker(); else toast({ store:'Store Pickup', car:'Car Pickup', delivery:'Nearby Delivery' }[el.dataset.mode] + ' · choose at checkout'); },
+  startMode: el => { closeAll(); go('order'); if (S.store) toast({ store:'Store Pickup', car:'Car Pickup', delivery:'Nearby Delivery' }[el.dataset.mode] + ' · choose at checkout'); },
   startOrder: () => { closeAll(); go('order'); },
   pickStore: () => openStorePicker(),
   setStore: () => {

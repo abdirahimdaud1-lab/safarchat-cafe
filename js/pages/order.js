@@ -3,12 +3,21 @@
 
 function R_order(){
   const el = $('#s-order');
+  /* No store yet: a calm, empty page whose only job is choosing the store. */
+  if (!S.store){
+    el.innerHTML = `<div class="shd gut"><div class="shd-row"><h1>Order</h1>${topBtns()}</div></div>
+      <div class="gut choose-store">
+        <span class="cs-ic">${I.store}</span>
+        <h2>Choose a store</h2>
+        <p>Pick the SafarChat store you’d like to order from to see its menu.</p>
+        <button class="btn btn-green btn-block" data-act="pickStore">Choose store</button>
+      </div>`;
+    return;
+  }
   const open = storeOpen();
   el.innerHTML = `<div class="shd gut">
     <div class="shd-row"><h1>Order</h1>${topBtns()}</div>
-    <div style="margin-top:10px">${S.store
-      ? `<button class="store-sel" data-act="pickStore"><span class="sa" style="width:40px;height:40px">${seal()}</span><span class="sl"><b>${esc(STORE.name)}</b><span><span style="color:${open?'var(--ok)':'var(--bad)'};font-weight:600">${open?'Open Now':'Closed'}</span> · ${storeHours()}</span></span><span class="chg">Change</span></button>`
-      : `<button class="store-first" data-act="pickStore"><span class="sfi">${I.store}</span><span><b>Select a store first</b><span>For item availability and pickup</span></span><span class="chev" style="width:20px;height:20px">${I.chevR}</span></button>`}</div>
+    <div style="margin-top:10px"><button class="store-sel" data-act="pickStore"><span class="sa" style="width:40px;height:40px">${seal()}</span><span class="sl"><b>${esc(STORE.name)}</b><span><span style="color:${open?'var(--ok)':'var(--bad)'};font-weight:600">${open?'Open now':'Closed'}</span> · ${storeHours()}</span></span><span class="chg">Change</span></button></div>
     <label class="search">${I.search}<input id="q" type="text" enterkeyhint="search" placeholder="Search drinks, food…" value="${esc(ui.q)}" autocomplete="off" aria-label="Search menu"><button class="clear" data-act="clearQ" aria-label="Clear search" ${ui.q ? '' : 'hidden'}>${I.x}</button></label>
     <div class="otabs" role="tablist">${[['featured','Featured'],['drinks','Drinks'],['food','Food']].map(([k, l]) => `<button class="otab ${ui.otab===k && !ui.q?'on':''}" data-act="otab" data-k="${k}" role="tab">${l}</button>`).join('')}</div>
     <div class="subs" id="subs"></div>
@@ -48,17 +57,17 @@ function renderMenu(){
 function renderCartBar(){
   const w = $('#cartBarWrap'); if (!w) return;
   const n = cartCount();
-  w.innerHTML = n ? `<button class="cart-bar" id="cartBar" data-act="cart"><span style="text-align:left"><b>${n} item${n>1?'s':''} in your order</b><br><span class="num">${money(cartSub())} before tax</span></span><span class="btn btn-gold btn-sm">View Order</span></button>` : '';
+  w.innerHTML = n ? `<button class="cart-bar" id="cartBar" data-act="cart"><span style="text-align:left"><b>${n} item${n>1?'s':''} in your order</b><br><span class="num">${money(cartSub())} before tax</span></span><span class="btn btn-gold btn-sm">Checkout</span></button>` : '';
 }
 function openStorePicker(after){
   const open = storeOpen();
   const el = sheet('Choose a store', `
     <button class="store ${S.store==='dahab'?'on':''}" data-act="setStore"><span class="sa">${seal()}</span><span>
       <b>${esc(STORE.name)}</b><p>${esc(STORE.addr)}</p>
-      <span class="meta"><span class="pill ${open?'pill-ok':'pill-bad'}">${open?'● Open Now':'● Closed'}</span><span>${I.clock.replace('<svg','<svg width="14" height="14" style="vertical-align:-2px"')} ${storeHours()}</span><span>${STORE.dist}</span></span>
-      <span class="feats"><span class="pill pill-grey">Store Pickup</span><span class="pill pill-grey">Car Pickup</span><span class="pill pill-grey">Nearby Delivery</span></span>
+      <span class="meta"><span class="pill ${open?'pill-ok':'pill-bad'}">${open?'● Open now':'● Closed'}</span><span>${I.clock.replace('<svg','<svg width="14" height="14" style="vertical-align:-2px"')} ${storeHours()}</span><span>${STORE.dist}</span></span>
+      <span class="feats"><span class="pill pill-grey">Store pickup</span><span class="pill pill-grey">Car pickup</span><span class="pill pill-grey">Nearby delivery</span></span>
     </span></button>
-    <p class="foot-note">More SafarChat stores are coming soon.</p>`, '', { pre:'<div class="sp-small">For Item Availability</div>' });
+    <p class="foot-note">More SafarChat stores are coming soon.</p>`, '', { pre:'<div class="sp-small">Available stores</div>' });
   $('h2', el).className = 'sp-big';
   el._after = after;
 }

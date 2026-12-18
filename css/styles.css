@@ -702,3 +702,21 @@ h1{letter-spacing:-.01em}
 
 /* Toast: compact */
 .toast{padding:10px 16px;font-size:13px;max-width:78%;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+
+/* ---------------------------------------------------------------
+   Order flow: choose-a-store gate, header Checkout pill, review.
+---------------------------------------------------------------- */
+.choose-store{min-height:calc(100dvh - 260px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:24px;padding-bottom:24px}
+.choose-store .cs-ic{width:72px;height:72px;border-radius:50%;background:var(--tile,#F1EBE0);color:var(--green);display:grid;place-items:center;margin-bottom:18px}
+.choose-store .cs-ic svg{width:32px;height:32px}
+.choose-store h2{font-size:22px;font-weight:600;color:var(--brown)}
+.choose-store p{font-size:14px;color:var(--muted);margin:8px 0 22px;max-width:280px;line-height:1.5}
+.choose-store .btn{max-width:320px}
+.co-pill{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 8px 0 16px;border-radius:999px;background:var(--green);color:var(--milk);font-weight:600;font-size:14px;letter-spacing:.02em;box-shadow:var(--shadow-s,0 2px 8px rgba(0,0,0,.08))}
+.co-pill[hidden]{display:none}
+.co-pill .num{min-width:28px;height:28px;padding:0 8px;border-radius:999px;background:var(--gold);color:#fff;font-size:13px;display:grid;place-items:center}
+.co-pill:active{transform:scale(.97)}
+.cart-more{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:12px}
+.cart-more .btn svg{width:16px;height:16px}
+@media (max-width:360px){.co-pill{padding:0 6px 0 12px;font-size:13px}.shd h1{font-size:24px}}
+#s-home .co-pill{display:none}

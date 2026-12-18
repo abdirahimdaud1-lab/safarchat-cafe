@@ -2,7 +2,7 @@
 'use strict';
 
 function openCart(){
-  const el = sheet('Your Order', '', '', { pre:`<div class="eyebrow">${S.store ? 'Dahab Tower · Mogadishu' : 'No store selected'}</div>` });
+  const el = sheet('Review your order', '', '', { pre:`<div class="eyebrow">${S.store ? 'Dahab Tower · Mogadishu' : 'No store selected'}</div>` });
   el._cart = true;
   renderCart(el);
 }
@@ -34,7 +34,7 @@ function renderCart(el){
       <div class="co">${esc(c.opts)}</div>
       <div class="cc"><div class="stepper"><button data-act="cq" data-i="${i}" data-d="-1" aria-label="Reduce">${I.minus}</button><span class="v num">${c.qty}</span><button data-act="cq" data-i="${i}" data-d="1" aria-label="Add">${I.plus}</button></div>
       <button class="del" data-act="cdel" data-i="${i}">${I.trash} Delete</button></div></div></div>`).join('')}
-    <div style="display:flex;justify-content:space-between;margin-top:10px"><button class="link" data-act="startOrder">+ Add more items</button><button class="del" data-act="cclear">${I.trash} Delete all</button></div>
+    <div class="cart-more"><button class="btn btn-line btn-sm" data-act="startOrder">${I.plus} Order more</button><button class="del" data-act="cclear">${I.trash} Delete all</button></div>
     ${packStrip()}
     <div class="starbox ${canStars ? 'gold' : 'grey'}">
       <div class="sbh">${I.star}<div style="flex:1"><b>Rewards: ${S.stars} Stars available</b><p>${canStars ? `Worth ${money(S.stars * STAR_USD)} · use in 100★ steps ($8.00 each)` : `You need ${100 - S.stars} more Stars to unlock $8.00 off`}</p></div></div>
@@ -47,7 +47,7 @@ function renderCart(el){
       <div><span>Tax (5%)</span><span>${money(T.tax)}</span></div>
       <div class="tot"><span>Total + Tax</span><span>${money(T.total)}</span></div>
     </div>`;
-  const fh = `<button class="btn btn-green btn-block" data-act="checkout">Checkout · ${money(T.total)} USD</button>`;
+  const fh = `<button class="btn btn-green btn-block" data-act="checkout">Proceed to checkout · ${money(T.total)}</button>`;
   if (!ft){ el.querySelector('.sheet').insertAdjacentHTML('beforeend', `<div class="sh-ft gut">${fh}</div>`); }
   else ft.innerHTML = fh;
 }
