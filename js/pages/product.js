@@ -44,11 +44,11 @@ function optLabel(p, s){
 }
 const segBtns = (opt, list, cur) => `<div class="seg">${list.map(v => { const [val, sm] = Array.isArray(v) ? v : [v]; return `<button data-act="pdOpt" data-opt="${opt}" data-val="${esc(val)}" class="${cur===val?'on':''}">${val}${sm ? `<small>${sm}</small>` : ''}</button>`; }).join('')}</div>`;
 const stepper = (key, v, min = 0) => `<div class="stepper"><button data-act="pdStep" data-key="${key}" data-d="-1" class="${v<=min?'dis':''}" aria-label="Reduce">${I.minus}</button><span class="v" data-num="${key}">${v}</span><button data-act="pdStep" data-key="${key}" data-d="1" aria-label="Add">${I.plus}</button></div>`;
-/* Size picker cup: our real hot cups (8/12/16 oz) for hot drinks, the clear SafarChat cup for iced coffee,
+/* Size picker cup: our real hot cups (8/12/16 oz) for hot drinks, our clear cold cup filled with the drink for cold ones,
    otherwise the drink-coloured cup photo. */
 function sizeCup(p, i, cupC){
   if (p.art.startsWith('hot:')) return pk(['cup-s','cup-m','cup-l'][i], 'size-pk');
-  if (p.sub === 'icedcoffee') return pk(i < 2 ? 'iced-m' : 'iced-l', 'size-pk');
+  if (COLD_CUPS.has(p.id)) return `<img class="size-pk" src="assets/cold/${p.id}.webp" alt="" loading="lazy">`;
   return PHOTOS[p.art] ? `<img class="art photo" src="assets/cups/${PHOTOS[p.art]}" alt="" loading="lazy">` : artHot(cupC);
 }
 let PD = null;
@@ -74,7 +74,7 @@ function openProduct(pid, editIdx = null){
     if (k === 'sandwiches') opts += `<div class="opt"><div class="opt-hd"><h4>Extras</h4></div><div class="steprow"><div><b>Extra cheese</b><small>+${money(0.50)}</small></div>${stepper('cheese', PD.cheese)}</div></div>`;
   }
   const dk = k === 'drink' ? (p.art.startsWith('hot:') ? 'hot' : 'cold') : k === 'bottle' ? 'bottle' : null;
-  if (dk){ const f = PACK_DRINK[dk]; opts += `<div class="opt"><div class="opt-hd"><h4>Served in</h4></div><div class="comes">${pk(f[0])}<div><b>${f[1]}</b><span>${f[2]}</span></div>${pk(f[3])}</div></div>`; }
+  if (dk){ const f = PACK_DRINK[dk]; opts += `<div class="opt"><div class="opt-hd"><h4>Served in</h4></div><div class="comes">${dk === 'cold' && COLD_CUPS.has(p.id) ? `<img class="pk" src="assets/cold/${p.id}.webp" alt="" loading="lazy">` : pk(f[0])}<div><b>${f[1]}</b><span>${f[2]}</span></div>${pk(f[3])}</div></div>`; }
   if (PACK_FOOD[p.sub]){ const f = PACK_FOOD[p.sub]; opts += `<div class="opt"><div class="opt-hd"><h4>Comes in</h4></div><div class="comes">${pk(f[0])}<div><b>${f[1]}</b><span>${f[3]}</span></div>${pk(f[2])}</div></div>`; }
   opts += `<div class="opt"><div class="opt-hd"><h4>Special instructions</h4><span>Optional</span></div><textarea class="ta" id="pdNote" placeholder="e.g. Extra hot, no foam">${esc(PD.note)}</textarea></div>`;
   const body = `<div class="pd-art">${art(p)}<button class="pd-fav" data-act="fav" data-id="${p.id}" aria-label="Favourite">${fav ? I.heartF : I.heart}</button></div>

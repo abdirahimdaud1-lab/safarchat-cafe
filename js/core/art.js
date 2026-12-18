@@ -178,6 +178,7 @@ const SANDWICH_SHAPES = ['wrap','wrap2','sand','sand2','sand3','eggcroissant'];
    photo for its art code, else a drawing. */
 function art(x){
   const p = x && typeof x === 'object' ? x : null, spec = p ? p.art : x;
+  if (p && typeof COLD_CUPS !== 'undefined' && COLD_CUPS.has(p.id)) return `<img class="art cold" src="assets/cold/${p.id}.webp" alt="" loading="lazy" decoding="async">`;
   if (p && typeof PRODUCT_PHOTOS !== 'undefined' && PRODUCT_PHOTOS.has(p.id)) return `<img class="art photo" src="assets/photos/${p.id}.jpg" alt="" loading="lazy" decoding="async">`;
   if (typeof PHOTOS !== 'undefined' && PHOTOS[spec]) return `<img class="art photo" src="assets/cups/${PHOTOS[spec]}" alt="" loading="lazy" decoding="async">`;
   const [t, a, b] = spec.split(':');

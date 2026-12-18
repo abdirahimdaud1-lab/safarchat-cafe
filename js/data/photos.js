@@ -46,3 +46,7 @@ const PHOTOS = {
 /* Real menu photos (assets/photos/<product id>.jpg), from Pexels (free licence; see assets/photos/CREDITS.md).
    To use your own picture, replace the file with the same name. Products not listed fall back to drawings. */
 const PRODUCT_PHOTOS = new Set(["hc1", "hc2", "hc3", "hc4", "hc5", "hc6", "hc7", "hc8", "hc9", "ic1", "ic2", "ic3", "ic4", "ic5", "ic6", "ht1", "ht2", "ht3", "ht4", "ht5", "ht6", "it1", "it2", "it3", "it4", "it5", "mt1", "mt2", "mt3", "mt4", "mt5", "rf1", "rf2", "rf3", "rf4", "rf5", "fr1", "fr2", "fr3", "fr4", "fr5", "sm1", "sm2", "sm3", "sm4", "sm5", "sm6", "bt1", "bt2", "bt3", "bt4", "bt5", "bt6", "bt7", "bt8", "pa1", "pa2", "pa3", "pa4", "pa5", "pa6", "pa7", "pa8", "pa9", "ck1", "ck2", "ck3", "ck4", "ck5", "ck6", "ck7", "sw1", "sw2", "sw3", "sw4", "sw5", "sw6"]);
+
+/* Cold drinks are shown in our own clear SafarChat cold cup, filled with each drink
+   (assets/cold/<id>.webp, made from the Packaging Collection cup). These win over the photos above. */
+const COLD_CUPS = new Set(['fr1','fr2','fr3','fr4','fr5','ic1','ic2','ic3','ic4','ic5','ic6','it1','it2','it3','it4','it5','mt2','mt3','mt4','mt5','rf1','rf2','rf3','rf4','rf5','sm1','sm2','sm3','sm4','sm5','sm6']);

@@ -35,6 +35,7 @@ css/styles.css          Customer app styles (brand tokens at the top)
 css/staff.css           Staff screen styles
 assets/                 App icons; assets/cups/ = cup photos from the Brand Showcase (cold drinks tinted per drink)
                         assets/photos/ = real menu photos (Pexels, see CREDITS.md)
+                        assets/cold/ = every cold drink in our clear SafarChat cold cup (listed in COLD_CUPS, js/data/photos.js)
                         assets/pack/ = SafarChat packaging cut-outs (transparent WebP) from the Packaging Collection;
                         use pk('name') from js/core/art.js. PACK_MODE / PACK_SUB / PACK_DRINK / PACK_FOOD map them to screens
 js/
