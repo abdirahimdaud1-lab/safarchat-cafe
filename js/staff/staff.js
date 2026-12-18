@@ -104,7 +104,7 @@ function orderCard(o){
   }[o.status] || [];
   const pend = ST.open[o.id];
   return `<article class="oc st-${o.status}" data-id="${o.id}">
-    <div class="oh"><b class="code">${esc(o.code)}</b><span class="tag">${MODE[o.mode]} · ${esc(o.pickup_time)}</span><span class="time" title="${new Date(o.created_at).toLocaleString()}">${clock(o.created_at)} · ${since(o.created_at)}</span></div>
+    <div class="oh"><b class="code">${esc(o.code)}</b><span class="tag"><img class="sp-pk" src="assets/pack/${({ store:'bag-m', car:'carrier', delivery:'wrap-carrier' })[o.mode] || 'bag-m'}.webp" alt="">${MODE[o.mode]} · ${esc(o.pickup_time)}</span><span class="time" title="${new Date(o.created_at).toLocaleString()}">${clock(o.created_at)} · ${since(o.created_at)}</span></div>
     <div class="who2">${esc(o.customer_name)} · <span class="num">${esc(fmtPhone(o.customer_phone))}</span></div>
     <div class="where">${where(o)}</div>
     <ul class="items">${o.items.map(i => `<li><b>${i.qty}×</b> ${esc(i.name)}<small>${esc(i.opts)}</small></li>`).join('')}</ul>
@@ -142,7 +142,7 @@ async function setStatus(id, status, note){
 function renderGifts(){
   const q = ST.q.trim().toUpperCase();
   const list = ST.gifts.filter(g => !q || g.code.includes(q) || (g.to_phone || '').includes(q.replace(/\D/g, '') || '#'));
-  const card = g => `<article class="oc st-${g.status}"><div class="oh"><b class="code">${esc(g.code)}</b><span class="tag">${esc(g.item)}</span><span class="time">${since(g.created_at)}</span></div>
+  const card = g => `<article class="oc st-${g.status}"><div class="oh"><b class="code">${esc(g.code)}</b><span class="tag"><img class="sp-pk" src="assets/pack/wrap-carrier.webp" alt="">${esc(g.item)}</span><span class="time">${since(g.created_at)}</span></div>
     <div class="who2">From ${esc(g.from_name)} (${esc(fmtPhone(g.sender_phone))}) → <b>${esc(g.to_name)}</b> ${esc(fmtPhone(g.to_phone))}</div>
     ${g.message ? `<div class="note">“${esc(g.message)}”</div>` : ''}
     <div class="pay ${g.status === 'payment_review' ? 'check' : ''}"><div><span class="muted small">Amount</span><b class="num big">${money(+g.amount)}</b></div>

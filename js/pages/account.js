@@ -92,12 +92,12 @@ function openMyOrders(){
   renderMyOrders(el);
 }
 function renderMyOrders(el){
-  $('.page-bd', el).innerHTML = S.orders.length ? S.orders.map(o => { const st = ORDER_STATUS[o.statusKey] || [o.status, 'pill-grey']; return `<div class="oc"><div class="oh"><b class="num">${o.id}</b><span class="pill ${st[1]}">${st[0]}</span></div>
+  $('.page-bd', el).innerHTML = S.orders.length ? S.orders.map(o => { const st = ORDER_STATUS[o.statusKey] || [o.status, 'pill-grey']; return `<div class="oc"><div class="oh">${pk(PACK_MODE[o.modeKey] || 'bag-m', 'oc-pk')}<b class="num" style="flex:1">${o.id}</b><span class="pill ${st[1]}">${st[0]}</span></div>
     <div class="om">${fmtDT(o.t)} · ${o.mode} · ${o.method}${o.payRef ? ' · ' + esc(o.payRef) : ''}</div>
     <div class="oi">${o.items.map(i => `${i.qty}× ${esc(i.name)} <span style="color:var(--muted)">(${esc(i.opts)})</span>`).join('<br>')}</div>
     ${o.note && (o.statusKey === 'rejected' || o.statusKey === 'cancelled') ? `<div class="banner" style="margin-top:10px">${I.info}<span>${esc(o.note)}</span></div>` : ''}
     <div class="of"><span><b class="num">${money(o.total)}</b>${o.starsUsed ? ` <span style="font-size:12px;color:var(--gold)">· ${o.starsUsed}★ used</span>` : ''}${o.starsEarned ? ` <span style="font-size:12px;color:var(--ok)">· +${o.starsEarned}★</span>` : ''}</span><button class="btn btn-line btn-sm" data-act="reorder" data-id="${o.id}">Reorder</button></div></div>`; }).join('')
-    : `<div class="empty">No orders yet. Your first one is a tap away.</div>`;
+    : `<div class="empty">${pk('bags', 'empty-pack')}No orders yet. Your first one is a tap away.</div>`;
 }
 function openQRFull(){
   const el = document.createElement('div');

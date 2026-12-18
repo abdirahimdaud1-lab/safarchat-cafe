@@ -43,13 +43,13 @@ function R_home(){
 
     <div class="sec"><div class="sec-hd"><h2>Featured</h2><button class="link" data-act="tab" data-tab="order">Full menu</button></div>
       <div class="hscroll">
-        <button class="menu-card" data-act="tab" data-tab="order"><div><h3>MENU</h3><p class="serif" style="font-size:15px;color:var(--sand)">A Better Journey in Every Cup</p><p>${PRODUCTS.length} drinks &amp; bites</p></div><span class="arrow">${I.arrowR}</span></button>
+        <button class="menu-card" data-act="tab" data-tab="order"><div><h3>MENU</h3><p class="serif" style="font-size:15px;color:var(--sand)">A Better Journey in Every Cup</p><p>${PRODUCTS.length} drinks &amp; bites</p></div>${pk('coffee-bags', 'mc-bags')}<span class="arrow">${I.arrowR}</span></button>
         ${FEATURED.map(id => { const p = PBY[id]; return `<button class="feat-card" data-act="prodOrder" data-id="${id}"><div class="fa">${art(p)}</div><div class="fb"><b>${esc(p.name)}</b><span class="num">${money(p.price)}</span></div></button>`; }).join('')}
       </div>
       <div class="svc">
-        <button data-act="startMode" data-mode="store">${I.store}Store Pickup</button>
-        <button data-act="startMode" data-mode="car">${I.car}Car Pickup</button>
-        <button data-act="startMode" data-mode="delivery">${I.bike}Nearby Delivery</button>
+        <button data-act="startMode" data-mode="store">${pk(PACK_MODE.store)}Store Pickup</button>
+        <button data-act="startMode" data-mode="car">${pk(PACK_MODE.car)}Car Pickup</button>
+        <button data-act="startMode" data-mode="delivery">${pk(PACK_MODE.delivery)}Nearby Delivery</button>
       </div>
     </div>
 
@@ -62,9 +62,9 @@ function R_home(){
 
     <div class="sec"><div class="sec-hd"><h2>How to order</h2></div>
       <div class="steps">
-        <div class="step"><span class="n">1</span><div class="si">${I.phone}</div><b>Place your order</b><p>Pick drinks &amp; bites in the app</p></div>
-        <div class="step"><span class="n">2</span><div class="si">${I.bag}</div><b>Pick up your order</b><p>In store, at your car or delivered</p></div>
-        <div class="step"><span class="n">3</span><div class="si">${I.cup}</div><b>Enjoy it with pleasure</b><p>And collect Stars every time</p></div>
+        <div class="step"><span class="n">1</span><div class="si">${pk('cups')}</div><b>Place your order</b><p>Pick drinks &amp; bites in the app</p></div>
+        <div class="step"><span class="n">2</span><div class="si">${pk('bags')}</div><b>Pick up your order</b><p>In store, at your car or delivered</p></div>
+        <div class="step"><span class="n">3</span><div class="si">${pk('sleeve-cup')}</div><b>Enjoy it with pleasure</b><p>And collect Stars every time</p></div>
       </div></div>
 
     <div class="sec"><div class="discover">

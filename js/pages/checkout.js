@@ -57,9 +57,9 @@ function renderCheckout(el){
     <h1 class="co-title">How Would You Like Your Order</h1>
     <p class="co-sub">Choose your preferred way to receive</p>
     <div class="modes">
-      <button class="mode ${CO.mode==='store'?'on':''}" data-act="coMode" data-m="store">${I.store}Store Pickup</button>
-      <button class="mode ${CO.mode==='car'?'on':''}" data-act="coMode" data-m="car">${I.car}Car Pickup</button>
-      <button class="mode ${CO.mode==='delivery'?'on':''}" data-act="coMode" data-m="delivery">${I.bike}Nearby Delivery</button>
+      <button class="mode ${CO.mode==='store'?'on':''}" data-act="coMode" data-m="store">${pk(PACK_MODE.store)}Store Pickup</button>
+      <button class="mode ${CO.mode==='car'?'on':''}" data-act="coMode" data-m="car">${pk(PACK_MODE.car)}Car Pickup</button>
+      <button class="mode ${CO.mode==='delivery'?'on':''}" data-act="coMode" data-m="delivery">${pk(PACK_MODE.delivery)}Nearby Delivery</button>
     </div>
     ${open ? '' : `<div class="banner">${I.info}<span>${esc(STORE.name.split('· ')[1] || STORE.name)} is closed right now (open ${storeHours()}). Your order will be made when we open.</span></div>`}
     ${CO.mode === 'delivery' ? `<div class="blk"><h3>Delivery</h3><p class="hint">We deliver to buildings near Dahab Tower · ${money(SETTINGS.delivery_fee)} fee</p>
@@ -143,7 +143,7 @@ async function doPay(){
 function showOrderPlaced(o){
   const checking = o.statusKey === 'payment_review';
   const where = o.modeKey === 'car' ? `Car ${o.plate}${o.car ? ' · ' + o.car : ''}` : o.modeKey === 'delivery' ? `${o.building}${o.floor ? ', Floor ' + o.floor : ''}${o.door ? ', Door ' + o.door : ''}` : 'Dahab Tower counter';
-  page('Order placed', `<div class="success"><div class="check">${I.check}</div><h2>Thank you, ${esc(S.user.name.split(' ')[0])}!</h2><p class="serif">A Better Journey in Every Cup</p>
+  page('Order placed', `<div class="success"><div class="done-pack">${pk(PACK_MODE[o.modeKey] || 'bag-m')}<span class="check">${I.check}</span></div><h2>Thank you, ${esc(S.user.name.split(' ')[0])}!</h2><p class="serif">A Better Journey in Every Cup</p>
     ${checking ? `<div class="earned" style="background:#F6EBD3">${I.clock} Checking your payment</div>
       <p style="color:var(--muted);margin-top:12px;line-height:1.5">The café is matching your transaction ID with the payment. You'll get a message as soon as it's confirmed, and then you'll earn your Stars.</p>`
       : `<div class="earned">${I.check} Paid with ${o.starsUsed}★ · we're preparing it</div>`}

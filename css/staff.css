@@ -118,3 +118,4 @@ input,select{height:46px;border:1px solid var(--line);border-radius:12px;padding
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--brown);color:var(--milk);padding:12px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:calc(100% - 32px);text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){.spinner{animation-duration:3s}}
+.sp-pk{width:22px;height:20px;object-fit:contain;vertical-align:-5px;margin-right:4px}

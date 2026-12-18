@@ -191,3 +191,28 @@ function art(x){
   if (t === 'cake') { const p = spec.split(':'); return tile('cakes', artCake(p[1], p[2], p[3])); }
   return '';
 }
+
+/* SafarChat packaging cut-outs (transparent HD WebP, from the Packaging Collection PDF).
+   pk('bag-m') → <img src="assets/pack/bag-m.webp">. Full list in assets/pack/. */
+const PACK_MODE = { store:'bag-m', car:'carrier', delivery:'wrap-carrier' };
+const PACK_SUB = { hotcoffee:'cup-m', hottea:'sticker-cup', icedcoffee:'iced-m', icedtea:'iced-l', matcha:'lid-green', refreshers:'iced-pair', frappes:'lids', smoothies:'straws', bottled:'bags', pastry:'sweet-bags', cakes:'cake-box', sandwiches:'sandwich-bags' };
+/* What each drink is served in (product sheet "Served in"). */
+const PACK_DRINK = {
+  hot:['sleeve-cup', 'Our double-wall cup', 'with a kraft sleeve, lid and a birch stirrer', 'lid-green'],
+  cold:['iced-m', 'Our clear SafarChat cup', 'with a dome or flat lid and a paper straw', 'straws'],
+  bottle:['bags', 'Chilled, in our kraft bag', 'with a SafarChat napkin', 'napkins']
+};
+/* Gift bundles and boxes: pick the packaging they go out in. */
+function giftPack(name, sub){
+  const n = name.toLowerCase();
+  if (/cake|slice|basbousa|sweet table|birthday box/.test(n)) return 'cake-boxes';
+  if (/bean|coffee lover|hamper|golden|dates|journey/.test(n)) return 'coffee-bags';
+  if (/frapp|party|round|team|\(4\)|\(5\)|for four|for two/.test(n)) return 'wrap-carrier';
+  if (/sambuusa|malawax|pastr|treat|break/.test(n)) return 'pastry-box';
+  if (/spice|xalwo|kit/.test(n)) return 'bags';
+  return sub === 'boxes' ? 'bags' : 'carrier';
+}
+const PACK_FOOD = { pastry:['sweet-bags','Our kraft sweet bag', 'pastry-box', 'or a pastry box for 3+'], cakes:['cake-box','Our window cake box', 'cutlery', 'with a fork and napkin'], sandwiches:['sandwich-bags','Our greaseproof sandwich bag', 'cutlery', 'with napkins on the side'] };
+function pk(name, cls = 'pk', alt = ''){
+  return `<img class="${cls}" src="assets/pack/${name}.webp" alt="${alt}" loading="lazy" decoding="async" draggable="false">`;
+}

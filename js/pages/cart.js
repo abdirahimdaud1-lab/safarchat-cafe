@@ -6,11 +6,23 @@ function openCart(){
   el._cart = true;
   renderCart(el);
 }
+/* "Packed with": the SafarChat extras that go in the bag for this order (display only). */
+function packStrip(){
+  const ps = S.cart.map(c => PBY[c.pid]).filter(Boolean);
+  const drinks = S.cart.filter(c => PBY[c.pid] && kindOf(PBY[c.pid]) === 'drink').reduce((n, c) => n + c.qty, 0);
+  const has = f => ps.some(f), out = [];
+  if (drinks >= 2) out.push(['carrier', 'Cup carrier']);
+  if (has(p => p.art.startsWith('hot:'))) out.push(['stirrers', 'Stirrer'], ['sugar', 'Sugar']);
+  if (has(p => kindOf(p) === 'drink' && !p.art.startsWith('hot:'))) out.push(['straws', 'Paper straw']);
+  if (has(p => PACK_FOOD[p.sub])) out.push(['cutlery', 'Cutlery']);
+  out.push(['napkins', 'Napkins']);
+  return `<div class="packed"><b>Packed with</b><div class="pk-row">${out.map(([n, l]) => `<span>${pk(n)}<small>${l}</small></span>`).join('')}</div></div>`;
+}
 function renderCart(el){
   const bd = $('.sh-bd', el);
   let ft = $('.sh-ft', el);
   if (!S.cart.length){
-    bd.innerHTML = `<div class="empty" style="padding:40px 12px"><div style="width:72px;height:72px;margin:0 auto 14px;color:var(--sand)">${I.suitcase}</div><b style="color:var(--brown);font-size:17px">Your suitcase is empty</b><p style="margin-top:6px">Pack it with something good for the road.</p><button class="btn btn-green" style="margin-top:18px" data-act="startOrder">Start an order</button></div>`;
+    bd.innerHTML = `<div class="empty" style="padding:40px 12px">${pk('bags', 'empty-pack')}<b style="color:var(--brown);font-size:17px">Your suitcase is empty</b><p style="margin-top:6px">Pack it with something good for the road.</p><button class="btn btn-green" style="margin-top:18px" data-act="startOrder">Start an order</button></div>`;
     if (ft) ft.remove(); return;
   }
   const T = totals();
@@ -22,6 +34,7 @@ function renderCart(el){
       <div class="cc"><div class="stepper"><button data-act="cq" data-i="${i}" data-d="-1" aria-label="Reduce">${I.minus}</button><span class="v num">${c.qty}</span><button data-act="cq" data-i="${i}" data-d="1" aria-label="Add">${I.plus}</button></div>
       <button class="del" data-act="cdel" data-i="${i}">${I.trash} Delete</button></div></div></div>`).join('')}
     <div style="display:flex;justify-content:space-between;margin-top:10px"><button class="link" data-act="startOrder">+ Add more items</button><button class="del" data-act="cclear">${I.trash} Delete all</button></div>
+    ${packStrip()}
     <div class="starbox ${canStars ? 'gold' : 'grey'}">
       <div class="sbh">${I.star}<div style="flex:1"><b>Rewards: ${S.stars} Stars available</b><p>${canStars ? `Worth ${money(S.stars * STAR_USD)} · use in 100★ steps ($8.00 each)` : `You need ${100 - S.stars} more Stars to unlock $8.00 off`}</p></div></div>
       ${canStars ? `<div class="steprow" style="background:rgba(255,255,255,.6)"><div><b class="num">Use ${T.used}★</b><small class="num">${T.used ? '−' + money(T.disc) : maxU ? 'Tap + to apply' : 'Add more to your order to use Stars'}</small></div>

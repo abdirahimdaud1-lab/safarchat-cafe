@@ -34,6 +34,9 @@ supabase/schema.sql     Database, security rules and server functions (run in Su
 css/styles.css          Customer app styles (brand tokens at the top)
 css/staff.css           Staff screen styles
 assets/                 App icons; assets/cups/ = cup photos from the Brand Showcase (cold drinks tinted per drink)
+                        assets/photos/ = real menu photos (Pexels, see CREDITS.md)
+                        assets/pack/ = SafarChat packaging cut-outs (transparent WebP) from the Packaging Collection;
+                        use pk('name') from js/core/art.js. PACK_MODE / PACK_SUB / PACK_DRINK / PACK_FOOD map them to screens
 js/
   config.js             Supabase address + public key  ← fill in during setup
   core/api.js           Server calls and friendly error messages

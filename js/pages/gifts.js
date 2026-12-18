@@ -10,6 +10,8 @@ function R_gifts(){
   el.innerHTML = `<div class="shd gut"><div class="shd-row"><h1>Gifts</h1>${topBtns()}</div><p style="color:var(--muted);margin-top:4px">Send a treat to someone special. They redeem it at Dahab Tower.</p></div>
   <div class="gut">
     <div class="gcats" style="margin-top:8px">${GCATS.map(c => `<button class="gcat" style="background:${c.bg}" data-act="gcat" data-k="${c.k}"><span class="gi" style="display:block;width:38px;height:38px">${I[c.ic]}</span><span><b>${c.name}</b><span>From ${money(c.from)}</span></span></button>`).join('')}</div>
+    <div class="gift-pack"><div><div class="eyebrow">Wrapped in SafarChat</div><b>Every bundle and box goes out in our own packaging</b><p>Carriers, cake boxes, coffee bags and kraft bags, sealed with a camel sticker.</p></div>
+      <div class="gp-imgs">${pk('coffee-bags')}${pk('wrap-carrier')}${pk('cake-box')}</div></div>
     <div class="sec"><div class="sec-hd"><h2>Payment methods</h2></div>
       <div class="pms">${['evc','edahab','premier'].map(k => `<div class="pm" style="pointer-events:none">${pmLogo(k)}<span class="pt"><b>${PMS[k].name}</b><span>${PMS[k].sub}</span></span><span class="pill pill-ok">Accepted</span></div>`).join('')}</div></div>
     <div class="sec"><div class="sec-hd"><h2>Gifts you've sent</h2></div>
@@ -28,7 +30,7 @@ function renderGiftCat(el){
   const diffs = { cards:'eGift Cards carry a money balance. Your friend chooses anything on the menu and pays with the card.', bundles:'Treat Bundles are a fixed set of drinks and bites, ready to collect at Dahab Tower.', boxes:'Gift Boxes are packed take-home presents: beans, spices, sweets and mugs.' };
   let items = '';
   if (sub === 'cards') items = [5,10,25,50].map(a => `<button class="gitem" data-act="gpick" data-type="card" data-amt="${a}"><div class="gw">${gcard(cat, a)}</div><div class="gb"><b>${cat.name} eGift</b><p>Spend on anything</p><span class="gp num">${money(a)}</span></div></button>`).join('');
-  else items = (data[sub] || []).map(([n, d, p], i) => [n, d, giftPrice(k, sub, n, p), i]).map(([n, d, p, i]) => `<button class="gitem" data-act="gpick" data-type="${sub}" data-i="${i}"><div class="gw">${gcard(cat)}</div><div class="gb"><b>${esc(n)}</b><p>${esc(d)}</p><span class="gp num">${money(p)}</span></div></button>`).join('');
+  else items = (data[sub] || []).map(([n, d, p], i) => [n, d, giftPrice(k, sub, n, p), i]).map(([n, d, p, i]) => `<button class="gitem" data-act="gpick" data-type="${sub}" data-i="${i}"><div class="gw gw-pk" style="background:${cat.bg}">${pk(giftPack(n, sub))}</div><div class="gb"><b>${esc(n)}</b><p>${esc(d)}</p><span class="gp num">${money(p)}</span></div></button>`).join('');
   $('.page-bd', el).innerHTML = `${gcard(cat, null, true)}
     <div class="gsubs" style="margin-top:16px">${GSUBS.map(([s, l]) => `<button class="chip ${s===sub?'on':''}" data-act="gsub" data-s="${s}">${l}</button>`).join('')}</div>
     <div class="diff">${diffs[sub]}</div><div class="gi-list">${items}</div>`;

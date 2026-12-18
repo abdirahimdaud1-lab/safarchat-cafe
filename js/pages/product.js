@@ -44,6 +44,13 @@ function optLabel(p, s){
 }
 const segBtns = (opt, list, cur) => `<div class="seg">${list.map(v => { const [val, sm] = Array.isArray(v) ? v : [v]; return `<button data-act="pdOpt" data-opt="${opt}" data-val="${esc(val)}" class="${cur===val?'on':''}">${val}${sm ? `<small>${sm}</small>` : ''}</button>`; }).join('')}</div>`;
 const stepper = (key, v, min = 0) => `<div class="stepper"><button data-act="pdStep" data-key="${key}" data-d="-1" class="${v<=min?'dis':''}" aria-label="Reduce">${I.minus}</button><span class="v" data-num="${key}">${v}</span><button data-act="pdStep" data-key="${key}" data-d="1" aria-label="Add">${I.plus}</button></div>`;
+/* Size picker cup: our real hot cups (8/12/16 oz) for hot drinks, the clear SafarChat cup for iced coffee,
+   otherwise the drink-coloured cup photo. */
+function sizeCup(p, i, cupC){
+  if (p.art.startsWith('hot:')) return pk(['cup-s','cup-m','cup-l'][i], 'size-pk');
+  if (p.sub === 'icedcoffee') return pk(i < 2 ? 'iced-m' : 'iced-l', 'size-pk');
+  return PHOTOS[p.art] ? `<img class="art photo" src="assets/cups/${PHOTOS[p.art]}" alt="" loading="lazy">` : artHot(cupC);
+}
 let PD = null;
 function openProduct(pid, editIdx = null){
   const p = PBY[pid]; if (!p) return;
@@ -52,20 +59,23 @@ function openProduct(pid, editIdx = null){
   let opts = '';
   if (k === 'drink'){
     const cupC = p.art.startsWith('hot:') ? p.art.split(':')[1] : 'green';
-    opts += `<div class="opt"><div class="opt-hd"><h4>Size</h4><span>Regular · Medium · Large</span></div><div class="seg seg-size">${SIZES.map((z, i) => { const h = [48, 62, 78][i]; return `<button data-act="pdOpt" data-opt="size" data-val="${z[0]}" class="${PD.size===z[0]?'on':''}"><span class="cupi" style="width:${h}px;height:${h}px;display:block">${PHOTOS[p.art] ? `<img class="art photo" src="assets/cups/${PHOTOS[p.art]}" alt="" loading="lazy">` : artHot(cupC)}</span>${z[0]}<small>${z[1]} (${z[3]})</small><small>${z[2] ? '+' + money(z[2]) : 'Included'}</small></button>`; }).join('')}</div></div>`;
-    if (p.m) opts += `<div class="opt"><div class="opt-hd"><h4>Milk</h4></div>${segBtns('milk', MILKS.map(m => [m[0], m[1] ? '+' + money(m[1]) : 'Included']), PD.milk)}</div>`;
-    opts += `<div class="opt"><div class="opt-hd"><h4>Sugar</h4></div>${segBtns('sugar', ['Sugar','Diet Sugar','No Sugar'], PD.sugar)}</div>`;
+    opts += `<div class="opt"><div class="opt-hd"><h4>Size</h4><span>Regular · Medium · Large</span></div><div class="seg seg-size">${SIZES.map((z, i) => { const h = [48, 62, 78][i]; return `<button data-act="pdOpt" data-opt="size" data-val="${z[0]}" class="${PD.size===z[0]?'on':''}"><span class="cupi" style="width:${h}px;height:${h}px;display:block">${sizeCup(p, i, cupC)}</span>${z[0]}<small>${z[1]} (${z[3]})</small><small>${z[2] ? '+' + money(z[2]) : 'Included'}</small></button>`; }).join('')}</div></div>`;
+    if (p.m) opts += `<div class="opt"><div class="opt-hd"><h4>${pk('cup-s', 'opt-ic')}Milk</h4></div>${segBtns('milk', MILKS.map(m => [m[0], m[1] ? '+' + money(m[1]) : 'Included']), PD.milk)}</div>`;
+    opts += `<div class="opt"><div class="opt-hd"><h4>${pk('sugar', 'opt-ic')}Sugar</h4></div>${segBtns('sugar', ['Sugar','Diet Sugar','No Sugar'], PD.sugar)}</div>`;
     opts += `<div class="opt"><div class="opt-hd"><h4>Sweetness</h4><span>Slide to choose</span></div><div class="sweet ${PD.sugar==='No Sugar'?'off':''}" id="sweetBox"><div class="now">Sweetness: <span id="sweetNow">${SWEET[PD.sweet]}</span></div><input type="range" id="sweet" min="0" max="2" step="1" value="${PD.sweet}" ${PD.sugar==='No Sugar'?'disabled':''} aria-label="Sweetness"><div class="sl"><span>Normal</span><span>Medium</span><span>Too Sweet</span></div></div></div>`;
-    if (isIced(p)) opts += `<div class="opt"><div class="opt-hd"><h4>Ice</h4></div>${segBtns('ice', ['Light ice','Regular ice','Extra ice'], PD.ice)}</div>`;
-    opts += `<div class="opt"><div class="opt-hd"><h4>Extra flavour</h4><span>Pumps</span></div>${FLAVOURS.map(([f, c]) => `<div class="steprow"><div><b>${f}</b><small>+${money(c)} per pump</small></div>${stepper('flav:' + f, PD.flav[f] || 0)}</div>`).join('')}</div>`;
-    if (hasShot(p)) opts += `<div class="opt"><div class="opt-hd"><h4>Extra coffee shot</h4></div><div class="steprow"><div><b>Espresso shot</b><small>+${money(0.75)} each</small></div>${stepper('shots', PD.shots)}</div></div>`;
+    if (isIced(p)) opts += `<div class="opt"><div class="opt-hd"><h4>${pk('straws', 'opt-ic')}Ice</h4></div>${segBtns('ice', ['Light ice','Regular ice','Extra ice'], PD.ice)}</div>`;
+    opts += `<div class="opt"><div class="opt-hd"><h4>${pk('stirrers', 'opt-ic')}Extra flavour</h4><span>Pumps</span></div>${FLAVOURS.map(([f, c]) => `<div class="steprow"><div><b>${f}</b><small>+${money(c)} per pump</small></div>${stepper('flav:' + f, PD.flav[f] || 0)}</div>`).join('')}</div>`;
+    if (hasShot(p)) opts += `<div class="opt"><div class="opt-hd"><h4>${pk('lid-green', 'opt-ic')}Extra coffee shot</h4></div><div class="steprow"><div><b>Espresso shot</b><small>+${money(0.75)} each</small></div>${stepper('shots', PD.shots)}</div></div>`;
   } else if (k === 'bottle'){
-    opts += `<div class="opt"><div class="opt-hd"><h4>Serve</h4></div>${segBtns('temp', ['Chilled','Room temperature'], PD.temp)}</div>`;
+    opts += `<div class="opt"><div class="opt-hd"><h4>${pk('napkins', 'opt-ic')}Serve</h4></div>${segBtns('temp', ['Chilled','Room temperature'], PD.temp)}</div>`;
   } else {
     if (k === 'cakes') opts += `<div class="opt"><div class="opt-hd"><h4>Portion</h4></div>${segBtns('serve', [['Slice', money(p.price)], ['Whole cake', '8 slices · ' + money(p.price*7)]], PD.serve)}</div>`;
     opts += `<div class="opt"><div class="opt-hd"><h4>How would you like it?</h4></div>${segBtns('warm', ['Warmed','Normal'], PD.warm)}</div>`;
     if (k === 'sandwiches') opts += `<div class="opt"><div class="opt-hd"><h4>Extras</h4></div><div class="steprow"><div><b>Extra cheese</b><small>+${money(0.50)}</small></div>${stepper('cheese', PD.cheese)}</div></div>`;
   }
+  const dk = k === 'drink' ? (p.art.startsWith('hot:') ? 'hot' : 'cold') : k === 'bottle' ? 'bottle' : null;
+  if (dk){ const f = PACK_DRINK[dk]; opts += `<div class="opt"><div class="opt-hd"><h4>Served in</h4></div><div class="comes">${pk(f[0])}<div><b>${f[1]}</b><span>${f[2]}</span></div>${pk(f[3])}</div></div>`; }
+  if (PACK_FOOD[p.sub]){ const f = PACK_FOOD[p.sub]; opts += `<div class="opt"><div class="opt-hd"><h4>Comes in</h4></div><div class="comes">${pk(f[0])}<div><b>${f[1]}</b><span>${f[3]}</span></div>${pk(f[2])}</div></div>`; }
   opts += `<div class="opt"><div class="opt-hd"><h4>Special instructions</h4><span>Optional</span></div><textarea class="ta" id="pdNote" placeholder="e.g. Extra hot, no foam">${esc(PD.note)}</textarea></div>`;
   const body = `<div class="pd-art">${art(p)}<button class="pd-fav" data-act="fav" data-id="${p.id}" aria-label="Favourite">${fav ? I.heartF : I.heart}</button></div>
     <div class="pd-title"><h2>${esc(p.name)}</h2><span class="p num">${money(p.price)}</span></div>
