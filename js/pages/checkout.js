@@ -54,8 +54,8 @@ function renderCheckout(el){
   const bd = $('.page-bd', el);
   const keep = bd.scrollTop;
   bd.innerHTML = `
-    <h1 class="co-title">How Would You Like Your Order</h1>
-    <p class="co-sub">Choose your preferred way to receive</p>
+    <h1 class="co-title">How would you like your order?</h1>
+    <p class="co-sub">Pick up in store, at your car, or have it delivered nearby.</p>
     <div class="modes">
       <button class="mode ${CO.mode==='store'?'on':''}" data-act="coMode" data-m="store">${pk(PACK_MODE.store)}Store Pickup</button>
       <button class="mode ${CO.mode==='car'?'on':''}" data-act="coMode" data-m="car">${pk(PACK_MODE.car)}Car Pickup</button>

@@ -9,7 +9,7 @@ function R_gifts(){
   const el = $('#s-gifts');
   el.innerHTML = `<div class="shd gut"><div class="shd-row"><h1>Gifts</h1>${topBtns()}</div><p style="color:var(--muted);margin-top:4px">Send a treat to someone special. They redeem it at Dahab Tower.</p></div>
   <div class="gut">
-    <div class="gcats" style="margin-top:8px">${GCATS.map(c => `<button class="gcat" style="background:${c.bg}" data-act="gcat" data-k="${c.k}"><span class="gi" style="display:block;width:38px;height:38px">${I[c.ic]}</span><span><b>${c.name}</b><span>From ${money(c.from)}</span></span></button>`).join('')}</div>
+    <div class="gcats" style="margin-top:8px">${GCATS.map(c => `<button class="gcat" style="background:${c.bg}" data-act="gcat" data-k="${c.k}"><span class="gc-t"><b>${c.name}</b><span>From ${money(c.from)}</span></span>${pk(c.pack || 'bags', 'gc-pk')}</button>`).join('')}</div>
     <div class="gift-pack"><div><div class="eyebrow">Wrapped in SafarChat</div><b>Every bundle and box goes out in our own packaging</b><p>Carriers, cake boxes, coffee bags and kraft bags, sealed with a camel sticker.</p></div>
       <div class="gp-imgs">${pk('coffee-bags')}${pk('wrap-carrier')}${pk('cake-box')}</div></div>
     <div class="sec"><div class="sec-hd"><h2>Payment methods</h2></div>

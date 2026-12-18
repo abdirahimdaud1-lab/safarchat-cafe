@@ -2,12 +2,12 @@
 'use strict';
 
 const GCATS = [
-  { k:'birthday', name:'Birthday', ic:'cake', bg:'linear-gradient(140deg,#B8862F,#8A6216)', msg:'Happy Birthday!', from:3.00 },
-  { k:'thanks', name:'Thank You', ic:'thanks', bg:'linear-gradient(140deg,#1E5E3A,#0C361F)', msg:'Thank you!', from:3.00 },
-  { k:'congrats', name:'Congratulations', ic:'trophy', bg:'linear-gradient(140deg,#9A4A2C,#6B2F1A)', msg:'Hambalyo! Congratulations', from:5.00 },
-  { k:'bye', name:'Bye Bye', ic:'wave', bg:'linear-gradient(140deg,#5C3D2C,#3A2318)', msg:'Safe journey, friend', from:5.00 },
-  { k:'eid', name:'Eid Mubarak', ic:'moon', bg:'linear-gradient(140deg,#14482A,#B8862F)', msg:'Ciid Mubaarak', from:5.00 },
-  { k:'just', name:'Just Because', ic:'smile', bg:'linear-gradient(140deg,#C49A6C,#9A4A2C)', msg:'Thinking of you', from:3.00 }
+  { k:'birthday', name:'Birthday', ic:'cake', bg:'linear-gradient(160deg,#9C7226,#7A5719)', pack:'cake-box', msg:'Happy Birthday!', from:3.00 },
+  { k:'thanks', name:'Thank You', ic:'thanks', bg:'linear-gradient(160deg,#14482A,#0C361F)', pack:'wrap-carrier', msg:'Thank you!', from:3.00 },
+  { k:'congrats', name:'Congratulations', ic:'trophy', bg:'linear-gradient(160deg,#8E4528,#6E3219)', pack:'coffee-bags', msg:'Hambalyo! Congratulations', from:5.00 },
+  { k:'bye', name:'Bye Bye', ic:'wave', bg:'linear-gradient(160deg,#4A3022,#3A2318)', pack:'bags', msg:'Safe journey, friend', from:5.00 },
+  { k:'eid', name:'Eid Mubarak', ic:'moon', bg:'linear-gradient(160deg,#1E5E3A,#14482A)', pack:'pastry-box', msg:'Ciid Mubaarak', from:5.00 },
+  { k:'just', name:'Just Because', ic:'smile', bg:'linear-gradient(160deg,#A8895A,#86693F)', pack:'sticker-cup', msg:'Thinking of you', from:3.00 }
 ];
 const GSUBS = [['cards','eGift Cards'],['bundles','Treat Bundles'],['boxes','Gift Boxes']];
 const GITEMS = {

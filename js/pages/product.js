@@ -60,14 +60,14 @@ function openProduct(pid, editIdx = null){
   if (k === 'drink'){
     const cupC = p.art.startsWith('hot:') ? p.art.split(':')[1] : 'green';
     opts += `<div class="opt"><div class="opt-hd"><h4>Size</h4><span>Regular · Medium · Large</span></div><div class="seg seg-size">${SIZES.map((z, i) => { const h = [48, 62, 78][i]; return `<button data-act="pdOpt" data-opt="size" data-val="${z[0]}" class="${PD.size===z[0]?'on':''}"><span class="cupi" style="width:${h}px;height:${h}px;display:block">${sizeCup(p, i, cupC)}</span>${z[0]}<small>${z[1]} (${z[3]})</small><small>${z[2] ? '+' + money(z[2]) : 'Included'}</small></button>`; }).join('')}</div></div>`;
-    if (p.m) opts += `<div class="opt"><div class="opt-hd"><h4>${pk('cup-s', 'opt-ic')}Milk</h4></div>${segBtns('milk', MILKS.map(m => [m[0], m[1] ? '+' + money(m[1]) : 'Included']), PD.milk)}</div>`;
-    opts += `<div class="opt"><div class="opt-hd"><h4>${pk('sugar', 'opt-ic')}Sugar</h4></div>${segBtns('sugar', ['Sugar','Diet Sugar','No Sugar'], PD.sugar)}</div>`;
+    if (p.m) opts += `<div class="opt"><div class="opt-hd"><h4>Milk</h4></div>${segBtns('milk', MILKS.map(m => [m[0], m[1] ? '+' + money(m[1]) : 'Included']), PD.milk)}</div>`;
+    opts += `<div class="opt"><div class="opt-hd"><h4>Sugar</h4></div>${segBtns('sugar', ['Sugar','Diet Sugar','No Sugar'], PD.sugar)}</div>`;
     opts += `<div class="opt"><div class="opt-hd"><h4>Sweetness</h4><span>Slide to choose</span></div><div class="sweet ${PD.sugar==='No Sugar'?'off':''}" id="sweetBox"><div class="now">Sweetness: <span id="sweetNow">${SWEET[PD.sweet]}</span></div><input type="range" id="sweet" min="0" max="2" step="1" value="${PD.sweet}" ${PD.sugar==='No Sugar'?'disabled':''} aria-label="Sweetness"><div class="sl"><span>Normal</span><span>Medium</span><span>Too Sweet</span></div></div></div>`;
-    if (isIced(p)) opts += `<div class="opt"><div class="opt-hd"><h4>${pk('straws', 'opt-ic')}Ice</h4></div>${segBtns('ice', ['Light ice','Regular ice','Extra ice'], PD.ice)}</div>`;
-    opts += `<div class="opt"><div class="opt-hd"><h4>${pk('stirrers', 'opt-ic')}Extra flavour</h4><span>Pumps</span></div>${FLAVOURS.map(([f, c]) => `<div class="steprow"><div><b>${f}</b><small>+${money(c)} per pump</small></div>${stepper('flav:' + f, PD.flav[f] || 0)}</div>`).join('')}</div>`;
-    if (hasShot(p)) opts += `<div class="opt"><div class="opt-hd"><h4>${pk('lid-green', 'opt-ic')}Extra coffee shot</h4></div><div class="steprow"><div><b>Espresso shot</b><small>+${money(0.75)} each</small></div>${stepper('shots', PD.shots)}</div></div>`;
+    if (isIced(p)) opts += `<div class="opt"><div class="opt-hd"><h4>Ice</h4></div>${segBtns('ice', ['Light ice','Regular ice','Extra ice'], PD.ice)}</div>`;
+    opts += `<div class="opt"><div class="opt-hd"><h4>Extra flavour</h4><span>Pumps</span></div>${FLAVOURS.map(([f, c]) => `<div class="steprow"><div><b>${f}</b><small>+${money(c)} per pump</small></div>${stepper('flav:' + f, PD.flav[f] || 0)}</div>`).join('')}</div>`;
+    if (hasShot(p)) opts += `<div class="opt"><div class="opt-hd"><h4>Extra coffee shot</h4></div><div class="steprow"><div><b>Espresso shot</b><small>+${money(0.75)} each</small></div>${stepper('shots', PD.shots)}</div></div>`;
   } else if (k === 'bottle'){
-    opts += `<div class="opt"><div class="opt-hd"><h4>${pk('napkins', 'opt-ic')}Serve</h4></div>${segBtns('temp', ['Chilled','Room temperature'], PD.temp)}</div>`;
+    opts += `<div class="opt"><div class="opt-hd"><h4>Serve</h4></div>${segBtns('temp', ['Chilled','Room temperature'], PD.temp)}</div>`;
   } else {
     if (k === 'cakes') opts += `<div class="opt"><div class="opt-hd"><h4>Portion</h4></div>${segBtns('serve', [['Slice', money(p.price)], ['Whole cake', '8 slices · ' + money(p.price*7)]], PD.serve)}</div>`;
     opts += `<div class="opt"><div class="opt-hd"><h4>How would you like it?</h4></div>${segBtns('warm', ['Warmed','Normal'], PD.warm)}</div>`;

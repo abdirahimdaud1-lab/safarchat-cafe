@@ -1,7 +1,7 @@
 /* SafarChat Café app styles.
    Brand tokens come from the SafarChat Brand Identity Guidelines (Edition 01 · 2026):
    Safar Green #0C361F · Desert Sand #D9C4A0 · Camel Milk #F5F0E6 · Qaxwo Brown #3A2318
-   Sunset Clay #9A4A2C · Saffron Gold #B8862F · Jost (headlines/text) · Bodoni Moda Italic (accent). */
+   Sunset Clay #9A4A2C · Saffron Gold #B8862F · Jost (headlines/text) · Bodoni Moda (display accent, upright). */
 /* Layout: phone-first app shell — scrolling screen above a fixed tab bar; sheets and pages slide over it. */
 :root{
   --green:#0C361F; --green-2:#14482A; --green-3:#1E5E3A;
@@ -26,7 +26,7 @@ input,select,textarea{font:inherit;color:var(--brown)}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 h1,h2,h3,h4{margin:0;text-wrap:balance}
 p{margin:0}
-.serif{font-family:var(--serif);font-style:italic;font-weight:400}
+.serif{font-family:var(--serif);font-style:normal;font-weight:500;letter-spacing:-.005em}
 .eyebrow{font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 .num{font-variant-numeric:tabular-nums}
 
@@ -95,7 +95,6 @@ p{margin:0}
 .greet .loc svg{width:14px;height:14px;color:var(--clay)}
 .top-actions{display:flex;gap:8px;flex:none}
 .stars-card{margin-top:20px;border-radius:var(--r-lg);background:var(--green);color:var(--milk);padding:20px;position:relative;overflow:hidden}
-.stars-card::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;border:1.5px solid rgba(217,196,160,.25);box-shadow:0 0 0 18px rgba(217,196,160,.05)}
 .sc-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;position:relative;z-index:1}
 .sc-bal{font-size:44px;font-weight:700;line-height:1;display:flex;align-items:center;gap:8px}
 .sc-bal svg{width:30px;height:30px;color:var(--gold-2)}
@@ -152,14 +151,14 @@ p{margin:0}
 
 .discover{display:grid;grid-template-columns:1fr 130px;gap:8px;align-items:center;border-radius:var(--r-lg);background:var(--sand);padding:20px;overflow:hidden}
 .discover h3{font-size:22px;font-weight:700;color:var(--green);line-height:1.15;margin-top:6px}
-.discover h3 .serif{display:block;font-size:26px;color:var(--brown);font-weight:400}
+.discover h3 .serif{display:block;font-size:25px;color:var(--brown);margin-top:2px}
 .discover p{font-size:13px;color:var(--brown-2);margin-top:8px}
 .discover .btn{margin-top:14px}
 .discover .d-art{height:170px}
 
 .made{margin-top:32px;background:var(--green);color:var(--milk);padding-block:0 30px;text-align:center}
 .made svg.scene{display:block;width:100%;height:auto}
-.made h2{font-family:var(--serif);font-style:italic;font-weight:400;font-size:40px;margin-top:18px;color:var(--milk)}
+.made h2{font-family:var(--serif);font-weight:500;font-size:36px;letter-spacing:-.01em;margin-top:22px;color:var(--milk)}
 .made .slogan{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--sand);margin-top:10px}
 .made .rule{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:16px;color:var(--sand);font-size:12px;letter-spacing:.3em}
 .made .rule::before,.made .rule::after{content:"";width:48px;height:1px;background:var(--sand);opacity:.6}
@@ -426,13 +425,11 @@ select.inp{appearance:none;-webkit-appearance:none;background-image:url("data:im
 .gcat svg.gi{width:38px;height:38px;opacity:.95}
 .gcat b{font-size:17px;display:block}
 .gcat span{font-size:12px;opacity:.85}
-.gcat::after{content:"";position:absolute;right:-30px;bottom:-30px;width:100px;height:100px;border-radius:50%;border:1.5px solid rgba(255,255,255,.25)}
 .gcard{aspect-ratio:1.6;max-width:100%;border-radius:14px;padding:12px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
 .gcard .gtop{display:flex;justify-content:space-between;align-items:center;font-size:9px;letter-spacing:.16em;text-transform:uppercase;opacity:.9}
 .gcard .gtop svg{width:24px;height:24px}
-.gcard .gmsg{font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.1}
+.gcard .gmsg{font-family:var(--serif);font-weight:500;font-size:18px;line-height:1.1;letter-spacing:-.005em}
 .gcard .gamt{font-size:13px;font-weight:600}
-.gcard::before{content:"";position:absolute;right:-24px;top:-24px;width:90px;height:90px;border-radius:50%;border:1px solid rgba(255,255,255,.3)}
 .gcard.lg .gmsg{font-size:30px}
 .gcard.lg{padding:18px}
 .gcard.lg .gtop svg{width:34px;height:34px}
@@ -597,12 +594,9 @@ a.mi{color:inherit;text-decoration:none}
 .pd-art .art.photo{object-fit:contain}
 
 /* ---- Packaging cut-outs (assets/pack/*.webp, transparent) ---- */
-img.pk,.size-pk,.lt-pk,.opt-ic,.mc-bags,.empty-pack{display:block;object-fit:contain;-webkit-user-drag:none;user-select:none;filter:drop-shadow(0 4px 6px rgba(58,35,24,.14))}
+img.pk,.size-pk,.mc-bags,.empty-pack{display:block;object-fit:contain;-webkit-user-drag:none;user-select:none;filter:drop-shadow(0 4px 6px rgba(58,35,24,.14))}
 .svc button img.pk{width:64px;height:52px}
 .mode img.pk{width:64px;height:52px}
-.mode.on img.pk{filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
-.step .si{width:64px;height:64px;background:none;border-radius:0}
-.step .si img.pk{width:64px;height:64px}
 .menu-card{position:relative;overflow:hidden}
 .menu-card .mc-bags{position:absolute;right:-6px;bottom:6px;width:74px;height:84px;pointer-events:none}
 .menu-card .arrow{position:relative}
@@ -611,13 +605,10 @@ img.pk,.size-pk,.lt-pk,.opt-ic,.mc-bags,.empty-pack{display:block;object-fit:con
 .done-pack img.pk{width:100%;height:100%}
 .done-pack .check{position:absolute;right:-4px;bottom:-2px;width:44px;height:44px;margin:0;border:3px solid var(--paper);animation:none}
 .done-pack .check svg{width:22px;height:22px}
-.aw-list img.pk{width:44px;height:44px;flex:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.3))}
 .seg-size .cupi .size-pk{width:100%;height:100%}
 .list-title{display:flex;align-items:center;gap:8px}
-.list-title .lt-pk{width:40px;height:40px;margin:-6px 0}
 .list-title small{margin-left:0}
 .opt-hd h4{display:flex;align-items:center;gap:8px}
-.opt-ic{width:40px;height:34px;margin:-6px 0}
 .comes{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px}
 .comes img.pk{width:68px;height:60px;flex:none}
 .comes img.pk:last-child{width:52px;height:52px;opacity:.95}
@@ -630,8 +621,6 @@ img.pk,.size-pk,.lt-pk,.opt-ic,.mc-bags,.empty-pack{display:block;object-fit:con
 .pk-row span{text-align:center}
 .pk-row img.pk{width:54px;height:44px;margin:0 auto}
 .pk-row small{display:block;font-size:11px;color:var(--muted);margin-top:4px;line-height:1.2}
-.rw-pk{position:absolute;right:-22px;top:-18px;width:84px;height:78px;opacity:.75;transform:rotate(12deg);pointer-events:none}
-.rw-how img.pk{width:52px;height:44px;margin:0 auto 6px}
 .gitem .gw-pk{border-radius:14px;display:grid;place-items:center;aspect-ratio:1.6;margin:10px 10px 6px;padding:8px}
 .gw-pk img.pk{width:100%;height:100%;max-height:100px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
 .gift-pack{display:flex;gap:12px;align-items:center;margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
@@ -649,3 +638,67 @@ img.pk,.size-pk,.lt-pk,.opt-ic,.mc-bags,.empty-pack{display:block;object-fit:con
 .pd-art:has(> .art.cold){background:radial-gradient(110% 90% at 50% 100%,#E2D2B4 0,var(--sand-2) 70%);padding:12px}
 .ad-art .art.cold,.d-art .art.cold,.fh-art .art.cold{filter:drop-shadow(0 12px 14px rgba(0,0,0,.28))}
 .ca:has(> .art.cold),.ra:has(> .art.cold){padding:3px}
+
+
+/* ====================================================================
+   Design refinement pass — one consistent, photographic system.
+   Packaging appears as product photography (large, on neutral tiles),
+   never as tiny clip-art; Bodoni is an upright display accent only.
+   ==================================================================== */
+:root{--tile:#F1EBE0;--shadow-s:0 1px 2px rgba(58,35,24,.06),0 4px 14px rgba(58,35,24,.06)}
+img.pk,.size-pk,.mc-bags,.empty-pack{filter:drop-shadow(0 2px 3px rgba(58,35,24,.12))}
+h1{letter-spacing:-.01em}
+
+/* Home: service tiles = photo on a neutral tile, label underneath */
+.svc button{padding:0 0 12px;overflow:hidden;gap:10px;box-shadow:var(--shadow-s);border-color:transparent}
+.svc button img.pk{width:100%;height:78px;padding:10px 12px 6px;background:var(--tile);object-fit:contain;filter:drop-shadow(0 3px 4px rgba(58,35,24,.14))}
+.svc button{font-weight:600;font-size:12.5px}
+.steps .step{box-shadow:var(--shadow-s);border-color:transparent;padding:0 10px 14px;overflow:hidden}
+.step .si{width:calc(100% + 20px);height:84px;margin:0 -10px 10px;background:var(--tile);border-radius:0;display:grid;place-items:center}
+.step .si img.pk{width:76px;height:68px}
+.step .n{top:8px;left:8px;width:20px;height:20px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:11px;color:var(--green);box-shadow:var(--shadow-s);z-index:1}
+.feat-card,.pc,.reorder,.oc,.ci{box-shadow:var(--shadow-s)}
+.menu-card .mc-bags{filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+
+/* Product sheet: photos fill the frame */
+.pd-art{height:auto;aspect-ratio:4/3;max-height:300px}
+.pd-art:has(> .art.photo){background:var(--tile)}
+.pd-art .art.photo{object-fit:cover;width:100%;height:100%;border-radius:inherit}
+.opt-hd h4{font-size:15px;font-weight:600}
+
+/* Checkout: calm selected state */
+.co-title{font-size:24px;line-height:1.2;letter-spacing:-.01em}
+.mode{padding:0 0 12px;overflow:hidden;border:1.5px solid var(--line);gap:10px;position:relative}
+.mode img.pk{width:100%;height:76px;padding:10px 12px 4px;background:var(--tile);object-fit:contain}
+.mode.on{background:var(--card);color:var(--green);border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+.mode.on img.pk{filter:drop-shadow(0 3px 4px rgba(58,35,24,.14))}
+.mode.on::after{content:"";position:absolute;top:8px;right:8px;width:18px;height:18px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F5F0E6' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat}
+
+/* Cart "Packed with": neutral tiles, no sticker look */
+.packed{box-shadow:var(--shadow-s);border-color:transparent}
+.pk-row span img.pk{width:100%;height:52px;padding:6px;background:var(--tile);border-radius:10px;filter:none}
+.comes{border-color:transparent;box-shadow:var(--shadow-s)}
+.comes img.pk{background:var(--tile);border-radius:10px;padding:6px;filter:none}
+
+/* Gifts: brand-colour tiles with real packaging photography */
+.gcat{min-height:156px;padding:14px;justify-content:flex-start;box-shadow:var(--shadow-s)}
+.gcat .gc-t{position:relative;z-index:1}
+.gcat .gc-t b{font-size:16px;font-weight:600;letter-spacing:-.005em}
+.gcat .gc-t span{display:block;font-size:12px;opacity:.8;margin-top:2px}
+.gcat .gc-pk{position:absolute;right:-6px;bottom:-4px;width:72%;height:62%;object-fit:contain;object-position:right bottom;filter:drop-shadow(0 8px 12px rgba(0,0,0,.35))}
+.gcard{box-shadow:0 1px 2px rgba(0,0,0,.08),0 8px 20px rgba(0,0,0,.12)}
+.gift-pack{box-shadow:var(--shadow-s);border-color:transparent}
+.gp-imgs img.pk{filter:drop-shadow(0 3px 4px rgba(58,35,24,.16))}
+
+/* Rewards: clean figures */
+.rw-how div{box-shadow:var(--shadow-s);border-color:transparent;padding:14px 8px}
+.rw-how b{font-size:20px}
+
+/* Welcome: refined icon rings */
+.aw-list li{gap:14px}
+.aw-ic{width:36px;height:36px;flex:none;border-radius:50%;border:1px solid rgba(217,196,160,.45);display:grid;place-items:center;color:var(--gold-2)}
+.aw-ic svg{width:18px;height:18px}
+.aw-tag{font-size:20px;letter-spacing:-.005em}
+
+/* Toast: compact */
+.toast{padding:10px 16px;font-size:13px;max-width:78%;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.18)}

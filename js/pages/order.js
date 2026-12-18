@@ -8,7 +8,7 @@ function R_order(){
     <div class="shd-row"><h1>Order</h1>${topBtns()}</div>
     <div style="margin-top:10px">${S.store
       ? `<button class="store-sel" data-act="pickStore"><span class="sa" style="width:40px;height:40px">${seal()}</span><span class="sl"><b>${esc(STORE.name)}</b><span><span style="color:${open?'var(--ok)':'var(--bad)'};font-weight:600">${open?'Open Now':'Closed'}</span> · ${storeHours()}</span></span><span class="chg">Change</span></button>`
-      : `<button class="store-first" data-act="pickStore"><span class="sfi">${I.store}</span><span><b>Select a Store First</b><span>For item availability and pickup</span></span><span class="chev" style="width:20px;height:20px">${I.chevR}</span></button>`}</div>
+      : `<button class="store-first" data-act="pickStore"><span class="sfi">${I.store}</span><span><b>Select a store first</b><span>For item availability and pickup</span></span><span class="chev" style="width:20px;height:20px">${I.chevR}</span></button>`}</div>
     <label class="search">${I.search}<input id="q" type="text" enterkeyhint="search" placeholder="Search drinks, food…" value="${esc(ui.q)}" autocomplete="off" aria-label="Search menu"><button class="clear" data-act="clearQ" aria-label="Clear search" ${ui.q ? '' : 'hidden'}>${I.x}</button></label>
     <div class="otabs" role="tablist">${[['featured','Featured'],['drinks','Drinks'],['food','Food']].map(([k, l]) => `<button class="otab ${ui.otab===k && !ui.q?'on':''}" data-act="otab" data-k="${k}" role="tab">${l}</button>`).join('')}</div>
     <div class="subs" id="subs"></div>
@@ -34,14 +34,14 @@ function renderMenu(){
     subs.innerHTML = '';
     const favs = S.favs.map(id => PBY[id]).filter(Boolean);
     list.innerHTML = `<div style="margin-top:16px"><button class="feat-hero" data-act="prod" data-id="ic4"><div><div class="eyebrow" style="color:#fff;opacity:.85">New this season</div><h3>Saffron Iced Latte</h3><p>Golden saffron, cold milk and a double shot.</p><span class="btn btn-milk btn-sm" style="margin-top:12px">Order · ${money(4)}</span></div><div class="fh-art">${art(PBY.ic4)}</div></button></div>
-      ${favs.length ? `<h3 class="list-title">${pk('stickers', 'lt-pk')}Your favourites</h3><div class="grid">${favs.map(pcard).join('')}</div>` : ''}
-      <h3 class="list-title">${pk('cups', 'lt-pk')}Featured</h3><div class="grid">${FEATURED.map(id => pcard(PBY[id])).join('')}</div>
-      <h3 class="list-title">${pk('stirrers', 'lt-pk')}Somali classics</h3><div class="grid">${['hc1','ht2','ht3','pa4','pa8','pa5'].map(id => pcard(PBY[id])).join('')}</div>`;
+      ${favs.length ? `<h3 class="list-title">Your favourites</h3><div class="grid">${favs.map(pcard).join('')}</div>` : ''}
+      <h3 class="list-title">Featured</h3><div class="grid">${FEATURED.map(id => pcard(PBY[id])).join('')}</div>
+      <h3 class="list-title">Somali classics</h3><div class="grid">${['hc1','ht2','ht3','pa4','pa8','pa5'].map(id => pcard(PBY[id])).join('')}</div>`;
   } else {
     const cur = ui.sub[ui.otab];
     subs.innerHTML = `<div class="hscroll">${SUBS[ui.otab].map(([k, l]) => `<button class="chip ${k===cur?'on':''}" data-act="osub" data-k="${k}">${l}</button>`).join('')}</div>`;
     const items = PRODUCTS.filter(p => p.sub === cur);
-    list.innerHTML = `<h3 class="list-title">${PACK_SUB[cur] ? pk(PACK_SUB[cur], 'lt-pk') : ''}${SUBNAME[cur]}<small>${items.length} items</small></h3><div class="grid">${items.map(pcard).join('')}</div>`;
+    list.innerHTML = `<h3 class="list-title">${SUBNAME[cur]}<small>${items.length} items</small></h3><div class="grid">${items.map(pcard).join('')}</div>`;
   }
   renderCartBar();
 }
@@ -52,7 +52,7 @@ function renderCartBar(){
 }
 function openStorePicker(after){
   const open = storeOpen();
-  const el = sheet('Choose a Store', `
+  const el = sheet('Choose a store', `
     <button class="store ${S.store==='dahab'?'on':''}" data-act="setStore"><span class="sa">${seal()}</span><span>
       <b>${esc(STORE.name)}</b><p>${esc(STORE.addr)}</p>
       <span class="meta"><span class="pill ${open?'pill-ok':'pill-bad'}">${open?'● Open Now':'● Closed'}</span><span>${I.clock.replace('<svg','<svg width="14" height="14" style="vertical-align:-2px"')} ${storeHours()}</span><span>${STORE.dist}</span></span>

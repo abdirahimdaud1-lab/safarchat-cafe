@@ -49,7 +49,7 @@ function renderAuth(){
     a.className = 'auth auth-welcome';
     a.innerHTML = `<div class="aw gut">${brandBlock()}
       <p class="serif aw-tag">A Better Journey in Every Cup</p>
-      <ul class="aw-list"><li>${pk('cup-m')}Order ahead for pickup, car or delivery</li><li>${pk('stickers')}Earn 2 Stars for every $1. 100★ = $8.00</li><li>${pk('wrap-carrier')}Send gifts and share Stars with friends</li></ul>
+      <ul class="aw-list"><li><span class="aw-ic">${I.cup}</span>Order ahead for pickup, car or delivery</li><li><span class="aw-ic">${I.star}</span>Earn 2 Stars for every $1. 100★ = $8.00</li><li><span class="aw-ic">${I.gift}</span>Send gifts and share Stars with friends</li></ul>
       <div class="aw-btns"><button class="btn btn-milk btn-block" data-act="authGo" data-v="signup">Create Account</button><button class="btn btn-block aw-line" data-act="authGo" data-v="signin">Sign In</button></div>
       ${installTip()}
       <p class="aw-note">Somali Tea &amp; Coffee House · Mogadishu</p></div>`;
