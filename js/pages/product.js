@@ -74,7 +74,7 @@ function openProduct(pid, editIdx = null){
     if (k === 'sandwiches') opts += `<div class="opt"><div class="opt-hd"><h4>Extras</h4></div><div class="steprow"><div><b>Extra cheese</b><small>+${money(0.50)}</small></div>${stepper('cheese', PD.cheese)}</div></div>`;
   }
   const dk = k === 'drink' ? (p.art.startsWith('hot:') ? 'hot' : 'cold') : k === 'bottle' ? 'bottle' : null;
-  if (dk){ const f = PACK_DRINK[dk]; opts += `<div class="opt"><div class="opt-hd"><h4>Served in</h4></div><div class="comes">${dk === 'cold' && COLD_CUPS.has(p.id) ? `<img class="pk" src="assets/cold/${p.id}.webp" alt="" loading="lazy">` : pk(f[0])}<div><b>${f[1]}</b><span>${f[2]}</span></div>${pk(f[3])}</div></div>`; }
+  if (dk){ const f = PACK_DRINK[dk]; opts += `<div class="opt"><div class="opt-hd"><h4>Served in</h4></div><div class="comes">${dk === 'cold' && COLD_CUPS.has(p.id) ? `<img class="pk" src="assets/cold/${p.id}.webp" alt="" loading="lazy">` : pk(f[0])}<div><b>${f[1]}</b><span>${p.sub === 'frappes' ? 'whipped cream under a clear dome lid, with a paper straw' : f[2]}</span></div>${pk(p.sub === 'frappes' ? 'lids' : f[3])}</div></div>`; }
   if (PACK_FOOD[p.sub]){ const f = PACK_FOOD[p.sub]; opts += `<div class="opt"><div class="opt-hd"><h4>Comes in</h4></div><div class="comes">${pk(f[0])}<div><b>${f[1]}</b><span>${f[3]}</span></div>${pk(f[2])}</div></div>`; }
   opts += `<div class="opt"><div class="opt-hd"><h4>Special instructions</h4><span>Optional</span></div><textarea class="ta" id="pdNote" placeholder="e.g. Extra hot, no foam">${esc(PD.note)}</textarea></div>`;
   const body = `<div class="pd-art">${art(p)}<button class="pd-fav" data-act="fav" data-id="${p.id}" aria-label="Favourite">${fav ? I.heartF : I.heart}</button></div>

@@ -13,6 +13,7 @@ function packStrip(){
   const has = f => ps.some(f), out = [];
   if (drinks >= 2) out.push(['carrier', 'Cup carrier']);
   if (has(p => p.art.startsWith('hot:'))) out.push(['stirrers', 'Stirrer'], ['sugar', 'Sugar']);
+  if (has(p => p.sub === 'frappes')) out.push(['lids', 'Dome lid']);
   if (has(p => kindOf(p) === 'drink' && !p.art.startsWith('hot:'))) out.push(['straws', 'Paper straw']);
   if (has(p => PACK_FOOD[p.sub])) out.push(['cutlery', 'Cutlery']);
   out.push(['napkins', 'Napkins']);

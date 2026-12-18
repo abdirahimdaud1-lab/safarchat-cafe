@@ -196,7 +196,7 @@ function art(x){
 /* SafarChat packaging cut-outs (transparent HD WebP, from the Packaging Collection PDF).
    pk('bag-m') → <img src="assets/pack/bag-m.webp">. Full list in assets/pack/. */
 const PACK_MODE = { store:'bag-m', car:'carrier', delivery:'wrap-carrier' };
-const PACK_SUB = { hotcoffee:'cup-m', hottea:'sticker-cup', icedcoffee:'iced-m', icedtea:'iced-l', matcha:'lid-green', refreshers:'iced-pair', frappes:'lids', smoothies:'straws', bottled:'bags', pastry:'sweet-bags', cakes:'cake-box', sandwiches:'sandwich-bags' };
+const PACK_SUB = { hotcoffee:'cup-m', hottea:'sticker-cup', icedcoffee:'cold:ic2', icedtea:'cold:it3', matcha:'cold:mt3', refreshers:'cold:rf1', frappes:'cold:fr1', smoothies:'cold:sm2', bottled:'bags', pastry:'sweet-bags', cakes:'cake-box', sandwiches:'sandwich-bags' };
 /* What each drink is served in (product sheet "Served in"). */
 const PACK_DRINK = {
   hot:['sleeve-cup', 'Our double-wall cup', 'with a kraft sleeve, lid and a birch stirrer', 'lid-green'],
@@ -215,5 +215,6 @@ function giftPack(name, sub){
 }
 const PACK_FOOD = { pastry:['sweet-bags','Our kraft sweet bag', 'pastry-box', 'or a pastry box for 3+'], cakes:['cake-box','Our window cake box', 'cutlery', 'with a fork and napkin'], sandwiches:['sandwich-bags','Our greaseproof sandwich bag', 'cutlery', 'with napkins on the side'] };
 function pk(name, cls = 'pk', alt = ''){
-  return `<img class="${cls}" src="assets/pack/${name}.webp" alt="${alt}" loading="lazy" decoding="async" draggable="false">`;
+  const src = name.startsWith('cold:') ? `assets/cold/${name.slice(5)}.webp` : `assets/pack/${name}.webp`;
+  return `<img class="${cls}" src="${src}" alt="${alt}" loading="lazy" decoding="async" draggable="false">`;
 }
