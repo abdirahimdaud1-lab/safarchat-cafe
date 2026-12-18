@@ -1,0 +1,84 @@
+# Menu photo credits
+
+All menu photos are from [Pexels](https://www.pexels.com) under the [Pexels License](https://www.pexels.com/license/) (free for commercial use, no attribution required). Cropped to squares for the menu.
+Replace any photo with your own picture of the real product by saving it here with the same file name.
+
+| Product | Pexels photo |
+|---|---|
+| hc1 | https://www.pexels.com/photo/30146018/ |
+| hc2 | https://www.pexels.com/photo/11048258/ |
+| hc3 | https://www.pexels.com/photo/5836617/ |
+| hc4 | https://www.pexels.com/photo/34090791/ |
+| hc5 | https://www.pexels.com/photo/13623762/ |
+| hc6 | https://www.pexels.com/photo/36851642/ |
+| hc7 | https://www.pexels.com/photo/39472214/ |
+| hc8 | https://www.pexels.com/photo/9903178/ |
+| hc9 | https://www.pexels.com/photo/15149193/ |
+| ic1 | https://www.pexels.com/photo/5741238/ |
+| ic2 | https://www.pexels.com/photo/38519299/ |
+| ic3 | https://www.pexels.com/photo/9281134/ |
+| ic4 | https://www.pexels.com/photo/22702617/ |
+| ic5 | https://www.pexels.com/photo/38860355/ |
+| ic6 | https://www.pexels.com/photo/22222976/ |
+| ht1 | https://www.pexels.com/photo/2697931/ |
+| ht2 | https://www.pexels.com/photo/33762341/ |
+| ht3 | https://www.pexels.com/photo/37146476/ |
+| ht4 | https://www.pexels.com/photo/34928356/ |
+| ht5 | https://www.pexels.com/photo/5275234/ |
+| ht6 | https://www.pexels.com/photo/31236077/ |
+| it1 | https://www.pexels.com/photo/35196312/ |
+| it2 | https://www.pexels.com/photo/11009228/ |
+| it3 | https://www.pexels.com/photo/17525264/ |
+| it4 | https://www.pexels.com/photo/37680620/ |
+| it5 | https://www.pexels.com/photo/37515893/ |
+| mt1 | https://www.pexels.com/photo/33143522/ |
+| mt2 | https://www.pexels.com/photo/11009223/ |
+| mt3 | https://www.pexels.com/photo/33792891/ |
+| mt4 | https://www.pexels.com/photo/34491288/ |
+| mt5 | https://www.pexels.com/photo/35470499/ |
+| rf1 | https://www.pexels.com/photo/12954679/ |
+| rf2 | https://www.pexels.com/photo/5041570/ |
+| rf3 | https://www.pexels.com/photo/12786935/ |
+| rf4 | https://www.pexels.com/photo/30839488/ |
+| rf5 | https://www.pexels.com/photo/9787788/ |
+| fr1 | https://www.pexels.com/photo/214333/ |
+| fr2 | https://www.pexels.com/photo/11277040/ |
+| fr3 | https://www.pexels.com/photo/29200703/ |
+| fr4 | https://www.pexels.com/photo/22222986/ |
+| fr5 | https://www.pexels.com/photo/7487389/ |
+| sm1 | https://www.pexels.com/photo/31012761/ |
+| sm2 | https://www.pexels.com/photo/8743860/ |
+| sm3 | https://www.pexels.com/photo/8215121/ |
+| sm4 | https://www.pexels.com/photo/11009209/ |
+| sm5 | https://www.pexels.com/photo/33549368/ |
+| sm6 | https://www.pexels.com/photo/322341/ |
+| bt1 | https://www.pexels.com/photo/31012801/ |
+| bt2 | https://www.pexels.com/photo/7765745/ |
+| bt3 | https://www.pexels.com/photo/35020123/ |
+| bt4 | https://www.pexels.com/photo/17650220/ |
+| bt5 | https://www.pexels.com/photo/24860316/ |
+| bt6 | https://www.pexels.com/photo/17408558/ |
+| bt7 | https://www.pexels.com/photo/28490838/ |
+| bt8 | https://www.pexels.com/photo/8679338/ |
+| pa1 | https://www.pexels.com/photo/4109467/ |
+| pa2 | https://www.pexels.com/photo/41253911/ |
+| pa3 | https://www.pexels.com/photo/14263515/ |
+| pa4 | https://www.pexels.com/photo/14477873/ |
+| pa5 | https://www.pexels.com/photo/13915068/ |
+| pa6 | https://www.pexels.com/photo/26763475/ |
+| pa7 | https://www.pexels.com/photo/34349103/ |
+| pa8 | https://www.pexels.com/photo/7986603/ |
+| pa9 | https://www.pexels.com/photo/4828328/ |
+| ck1 | https://www.pexels.com/photo/34525973/ |
+| ck2 | https://www.pexels.com/photo/6133310/ |
+| ck3 | https://www.pexels.com/photo/31430610/ |
+| ck4 | https://www.pexels.com/photo/27566690/ |
+| ck5 | https://www.pexels.com/photo/5419218/ |
+| ck6 | https://www.pexels.com/photo/34063078/ |
+| ck7 | https://www.pexels.com/photo/10395259/ |
+| sw1 | https://www.pexels.com/photo/12464909/ |
+| sw2 | https://www.pexels.com/photo/28681955/ |
+| sw3 | https://www.pexels.com/photo/40135585/ |
+| sw4 | https://www.pexels.com/photo/6824498/ |
+| sw5 | https://www.pexels.com/photo/12261096/ |
+| sw6 | https://www.pexels.com/photo/5779413/ |

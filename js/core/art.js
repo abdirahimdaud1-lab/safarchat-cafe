@@ -174,7 +174,11 @@ function tile(kind, drawing){
   <use href="#camel" x="72" y="76" width="22" height="19.3" color="${t.ink}" opacity=".18"/></svg>`;
 }
 const SANDWICH_SHAPES = ['wrap','wrap2','sand','sand2','sand3','eggcroissant'];
-function art(spec){
+/* Picture for a product (or a bare art code): its real photo if there is one, else the branded cup
+   photo for its art code, else a drawing. */
+function art(x){
+  const p = x && typeof x === 'object' ? x : null, spec = p ? p.art : x;
+  if (p && typeof PRODUCT_PHOTOS !== 'undefined' && PRODUCT_PHOTOS.has(p.id)) return `<img class="art photo" src="assets/photos/${p.id}.jpg" alt="" loading="lazy" decoding="async">`;
   if (typeof PHOTOS !== 'undefined' && PHOTOS[spec]) return `<img class="art photo" src="assets/cups/${PHOTOS[spec]}" alt="" loading="lazy" decoding="async">`;
   const [t, a, b] = spec.split(':');
   if (t === 'hot') return artHot(a);

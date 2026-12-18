@@ -16,7 +16,7 @@ function renderCart(el){
   const T = totals();
   const canStars = S.stars >= 100;
   const maxU = maxStarsUsable();
-  bd.innerHTML = `${S.cart.map((c, i) => `<div class="ci"><button class="ca" data-act="editItem" data-i="${i}" aria-label="Edit ${esc(c.name)}">${art(PBY[c.pid].art)}</button><div>
+  bd.innerHTML = `${S.cart.map((c, i) => `<div class="ci"><button class="ca" data-act="editItem" data-i="${i}" aria-label="Edit ${esc(c.name)}">${art(PBY[c.pid])}</button><div>
       <div class="cr"><b>${esc(c.name)}</b><span class="cp num">${money(c.unit * c.qty)}</span></div>
       <div class="co">${esc(c.opts)}</div>
       <div class="cc"><div class="stepper"><button data-act="cq" data-i="${i}" data-d="-1" aria-label="Reduce">${I.minus}</button><span class="v num">${c.qty}</span><button data-act="cq" data-i="${i}" data-d="1" aria-label="Add">${I.plus}</button></div>

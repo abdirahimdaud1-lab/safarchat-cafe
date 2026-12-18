@@ -19,7 +19,7 @@ function R_order(){
 }
 function pcard(p){
   const tag = p.n ? '<span class="pill pill-gold tag">NEW</span>' : p.sig ? '<span class="pill pill-green tag">SIGNATURE</span>' : '';
-  return `<div class="pc ${p.available === false ? 'soldout' : ''}"><button data-act="prod" data-id="${p.id}" style="text-align:left;display:flex;flex-direction:column;flex:1" aria-label="${esc(p.name)}">${tag}<div class="pa" style="width:100%">${art(p.art)}</div>
+  return `<div class="pc ${p.available === false ? 'soldout' : ''}"><button data-act="prod" data-id="${p.id}" style="text-align:left;display:flex;flex-direction:column;flex:1" aria-label="${esc(p.name)}">${tag}<div class="pa" style="width:100%">${art(p)}</div>
     <div class="pb" style="width:100%"><b>${esc(p.name)}</b><span class="kc">${p.kcal} kcal</span></div></button>
     <div class="pr" style="padding:0 12px 12px"><span class="price num">${money(p.price)}</span>${p.available === false ? '<span class="pill pill-grey">Sold out</span>' : `<button class="add" data-act="quick" data-id="${p.id}" aria-label="Add ${esc(p.name)}">${I.plus}</button>`}</div></div>`;
 }
@@ -33,7 +33,7 @@ function renderMenu(){
   } else if (ui.otab === 'featured'){
     subs.innerHTML = '';
     const favs = S.favs.map(id => PBY[id]).filter(Boolean);
-    list.innerHTML = `<div style="margin-top:16px"><button class="feat-hero" data-act="prod" data-id="ic4"><div><div class="eyebrow" style="color:#fff;opacity:.85">New this season</div><h3>Saffron Iced Latte</h3><p>Golden saffron, cold milk and a double shot.</p><span class="btn btn-milk btn-sm" style="margin-top:12px">Order · ${money(4)}</span></div><div class="fh-art">${art(PBY.ic4.art)}</div></button></div>
+    list.innerHTML = `<div style="margin-top:16px"><button class="feat-hero" data-act="prod" data-id="ic4"><div><div class="eyebrow" style="color:#fff;opacity:.85">New this season</div><h3>Saffron Iced Latte</h3><p>Golden saffron, cold milk and a double shot.</p><span class="btn btn-milk btn-sm" style="margin-top:12px">Order · ${money(4)}</span></div><div class="fh-art">${art(PBY.ic4)}</div></button></div>
       ${favs.length ? `<h3 class="list-title">Your favourites</h3><div class="grid">${favs.map(pcard).join('')}</div>` : ''}
       <h3 class="list-title">Featured</h3><div class="grid">${FEATURED.map(id => pcard(PBY[id])).join('')}</div>
       <h3 class="list-title">Somali classics</h3><div class="grid">${['hc1','ht2','ht3','pa4','pa8','pa5'].map(id => pcard(PBY[id])).join('')}</div>`;

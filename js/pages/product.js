@@ -52,7 +52,7 @@ function openProduct(pid, editIdx = null){
   let opts = '';
   if (k === 'drink'){
     const cupC = p.art.startsWith('hot:') ? p.art.split(':')[1] : 'green';
-    opts += `<div class="opt"><div class="opt-hd"><h4>Size</h4><span>Regular · Medium · Large</span></div><div class="seg seg-size">${SIZES.map((z, i) => { const h = [48, 62, 78][i]; return `<button data-act="pdOpt" data-opt="size" data-val="${z[0]}" class="${PD.size===z[0]?'on':''}"><span class="cupi" style="width:${h}px;height:${h}px;display:block">${PHOTOS[p.art] ? art(p.art) : artHot(cupC)}</span>${z[0]}<small>${z[1]} (${z[3]})</small><small>${z[2] ? '+' + money(z[2]) : 'Included'}</small></button>`; }).join('')}</div></div>`;
+    opts += `<div class="opt"><div class="opt-hd"><h4>Size</h4><span>Regular · Medium · Large</span></div><div class="seg seg-size">${SIZES.map((z, i) => { const h = [48, 62, 78][i]; return `<button data-act="pdOpt" data-opt="size" data-val="${z[0]}" class="${PD.size===z[0]?'on':''}"><span class="cupi" style="width:${h}px;height:${h}px;display:block">${PHOTOS[p.art] ? `<img class="art photo" src="assets/cups/${PHOTOS[p.art]}" alt="" loading="lazy">` : artHot(cupC)}</span>${z[0]}<small>${z[1]} (${z[3]})</small><small>${z[2] ? '+' + money(z[2]) : 'Included'}</small></button>`; }).join('')}</div></div>`;
     if (p.m) opts += `<div class="opt"><div class="opt-hd"><h4>Milk</h4></div>${segBtns('milk', MILKS.map(m => [m[0], m[1] ? '+' + money(m[1]) : 'Included']), PD.milk)}</div>`;
     opts += `<div class="opt"><div class="opt-hd"><h4>Sugar</h4></div>${segBtns('sugar', ['Sugar','Diet Sugar','No Sugar'], PD.sugar)}</div>`;
     opts += `<div class="opt"><div class="opt-hd"><h4>Sweetness</h4><span>Slide to choose</span></div><div class="sweet ${PD.sugar==='No Sugar'?'off':''}" id="sweetBox"><div class="now">Sweetness: <span id="sweetNow">${SWEET[PD.sweet]}</span></div><input type="range" id="sweet" min="0" max="2" step="1" value="${PD.sweet}" ${PD.sugar==='No Sugar'?'disabled':''} aria-label="Sweetness"><div class="sl"><span>Normal</span><span>Medium</span><span>Too Sweet</span></div></div></div>`;
@@ -67,7 +67,7 @@ function openProduct(pid, editIdx = null){
     if (k === 'sandwiches') opts += `<div class="opt"><div class="opt-hd"><h4>Extras</h4></div><div class="steprow"><div><b>Extra cheese</b><small>+${money(0.50)}</small></div>${stepper('cheese', PD.cheese)}</div></div>`;
   }
   opts += `<div class="opt"><div class="opt-hd"><h4>Special instructions</h4><span>Optional</span></div><textarea class="ta" id="pdNote" placeholder="e.g. Extra hot, no foam">${esc(PD.note)}</textarea></div>`;
-  const body = `<div class="pd-art">${art(p.art)}<button class="pd-fav" data-act="fav" data-id="${p.id}" aria-label="Favourite">${fav ? I.heartF : I.heart}</button></div>
+  const body = `<div class="pd-art">${art(p)}<button class="pd-fav" data-act="fav" data-id="${p.id}" aria-label="Favourite">${fav ? I.heartF : I.heart}</button></div>
     <div class="pd-title"><h2>${esc(p.name)}</h2><span class="p num">${money(p.price)}</span></div>
     <p class="pd-desc">${esc(p.desc)}</p>
     <div class="pd-meta"><span class="pill pill-grey">${SUBNAME[p.sub]}</span><span class="pill pill-grey">${p.kcal} kcal</span>${p.n?'<span class="pill pill-gold">NEW</span>':''}${p.sig?'<span class="pill pill-green">SIGNATURE</span>':''}<span class="pill pill-gold">Earn ${Math.floor(p.price*EARN_PER_USD)}★+</span></div>${opts}`;

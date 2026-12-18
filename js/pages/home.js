@@ -44,7 +44,7 @@ function R_home(){
     <div class="sec"><div class="sec-hd"><h2>Featured</h2><button class="link" data-act="tab" data-tab="order">Full menu</button></div>
       <div class="hscroll">
         <button class="menu-card" data-act="tab" data-tab="order"><div><h3>MENU</h3><p class="serif" style="font-size:15px;color:var(--sand)">A Better Journey in Every Cup</p><p>${PRODUCTS.length} drinks &amp; bites</p></div><span class="arrow">${I.arrowR}</span></button>
-        ${FEATURED.map(id => { const p = PBY[id]; return `<button class="feat-card" data-act="prodOrder" data-id="${id}"><div class="fa">${art(p.art)}</div><div class="fb"><b>${esc(p.name)}</b><span class="num">${money(p.price)}</span></div></button>`; }).join('')}
+        ${FEATURED.map(id => { const p = PBY[id]; return `<button class="feat-card" data-act="prodOrder" data-id="${id}"><div class="fa">${art(p)}</div><div class="fb"><b>${esc(p.name)}</b><span class="num">${money(p.price)}</span></div></button>`; }).join('')}
       </div>
       <div class="svc">
         <button data-act="startMode" data-mode="store">${I.store}Store Pickup</button>
@@ -54,10 +54,10 @@ function R_home(){
     </div>
 
     ${last ? `<div class="sec"><div class="sec-hd"><h2>Order again</h2><button class="link" data-act="myOrders">My orders</button></div>
-      <div class="reorder"><div class="ra">${art(PBY[last.lines[0][0]].art)}</div><div class="t"><b>${esc(last.items.map(i => i.name).join(', '))}</b><span>${fmtDate(last.t)} · ${money(last.total)}</span></div><button class="btn btn-green btn-sm" data-act="reorder" data-id="${last.id}">Reorder</button></div></div>` : ''}
+      <div class="reorder"><div class="ra">${art(PBY[last.lines[0][0]])}</div><div class="t"><b>${esc(last.items.map(i => i.name).join(', '))}</b><span>${fmtDate(last.t)} · ${money(last.total)}</span></div><button class="btn btn-green btn-sm" data-act="reorder" data-id="${last.id}">Reorder</button></div></div>` : ''}
 
     <div class="sec ads"><div class="ad-track" id="adTrack">
-      ${ADS.map(a => `<div class="ad" style="background:${a.bg}"><div><div class="eyebrow">${a.eye}</div><h3>${a.title}</h3><p>${a.sub}</p><button class="btn btn-milk" data-act="prodOrder" data-id="${a.pid}">Order Now</button></div><div class="ad-art">${art(PBY[a.pid].art)}</div></div>`).join('')}
+      ${ADS.map(a => `<div class="ad" style="background:${a.bg}"><div><div class="eyebrow">${a.eye}</div><h3>${a.title}</h3><p>${a.sub}</p><button class="btn btn-milk" data-act="prodOrder" data-id="${a.pid}">Order Now</button></div><div class="ad-art">${art(PBY[a.pid])}</div></div>`).join('')}
     </div><div class="ad-dots" id="adDots">${ADS.map((_, i) => `<i class="${i===0?'on':''}"></i>`).join('')}</div></div>
 
     <div class="sec"><div class="sec-hd"><h2>How to order</h2></div>
@@ -69,7 +69,7 @@ function R_home(){
 
     <div class="sec"><div class="discover">
       <div><div class="eyebrow">Discover</div><h3>Discover your new<span class="serif">Camel Milk Matcha</span></h3><p>Ceremonial matcha poured over cold, creamy camel milk. Light, earthy and very Somali.</p><button class="btn btn-green btn-sm" data-act="prodOrder" data-id="mt3">Try it · ${money(PBY.mt3.price)}</button></div>
-      <div class="d-art">${art(PBY.mt3.art)}</div></div></div>
+      <div class="d-art">${art(PBY.mt3)}</div></div></div>
   </div>
 
   <div class="made">
