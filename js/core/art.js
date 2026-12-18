@@ -98,42 +98,54 @@ function artBottle(k){
   <text x="50" y="${64.5}" text-anchor="middle" font-family="Jost,sans-serif" font-weight="700" font-size="${fs}" letter-spacing=".5" fill="${b.tc}">${b.txt}</text>
   <rect x="36" y="${top+30}" width="4" height="40" rx="2" fill="#fff" opacity=".45"/></svg>`;
 }
+/* Food drawings, made for the two-tone stamp tiles: M = body tone, K = dark accents, white = gaps. */
 function artFood(k){
+  const M = '#C9A070', K = '#3A2A1A', W = '#FFFFFF';
   let g = '';
   switch(k){
     case 'croissant': case 'eggcroissant':
-      g = `${k==='eggcroissant'?'<path d="M24 66 Q50 58 76 66 L74 70 Q50 63 26 70Z" fill="#F4C430"/><path d="M28 64 Q50 56 72 64" stroke="#FFF4C2" stroke-width="3" fill="none"/>':''}
-      <path d="M14 72 Q24 40 50 38 Q76 40 86 72 Q78 66 70 68 Q64 54 50 54 Q36 54 30 68 Q22 66 14 72Z" fill="#D89A4A" stroke="#A86A2C" stroke-width="1.2"/>
-      <path d="M30 68 Q36 50 42 42M50 54V38M70 68 Q64 50 58 42M22 69 Q26 56 34 46M78 69 Q74 56 66 46" stroke="#A86A2C" stroke-width="1.2" fill="none"/>
-      <path d="M40 44 Q50 40 60 44" stroke="#F3C987" stroke-width="2" fill="none" opacity=".7"/>`; break;
+      g = `${k === 'eggcroissant' ? `<ellipse cx="50" cy="63" rx="30" ry="6" fill="${K}"/>` : ''}
+      <g fill="${M}" stroke="${W}" stroke-width="2.4" stroke-linejoin="round">
+        <ellipse cx="19" cy="66" rx="9" ry="5.5" transform="rotate(38 19 66)"/><ellipse cx="81" cy="66" rx="9" ry="5.5" transform="rotate(-38 81 66)"/>
+        <ellipse cx="31" cy="57" rx="11.5" ry="9" transform="rotate(30 31 57)"/><ellipse cx="69" cy="57" rx="11.5" ry="9" transform="rotate(-30 69 57)"/>
+        <ellipse cx="50" cy="52" rx="14" ry="14"/></g>`; break;
     case 'painchoc':
-      g = `<rect x="22" y="50" width="56" height="24" rx="10" fill="#D38F45" stroke="#A86A2C"/><path d="M34 51v22M46 50v24M58 50v24M70 51v22" stroke="#B8762F" stroke-width="1.2"/><rect x="18" y="57" width="7" height="8" rx="2" fill="#3A2318"/><rect x="75" y="57" width="7" height="8" rx="2" fill="#3A2318"/><path d="M28 54 Q50 49 72 54" stroke="#F3C987" stroke-width="2" fill="none" opacity=".7"/>`; break;
+      g = `<rect x="17" y="58" width="8" height="10" rx="2" fill="${K}"/><rect x="75" y="58" width="8" height="10" rx="2" fill="${K}"/>
+      <rect x="21" y="48" width="58" height="30" rx="12" fill="${M}"/><path d="M35 49v28M50 48v30M65 49v28" stroke="${W}" stroke-width="2.4"/>`; break;
     case 'malawax':
-      g = `<ellipse cx="50" cy="73" rx="32" ry="8" fill="#E2AE62" stroke="#C48A3A"/><ellipse cx="50" cy="67" rx="31" ry="8" fill="#E7B66B" stroke="#C48A3A"/><ellipse cx="50" cy="61" rx="30" ry="8" fill="#EDBE74" stroke="#C48A3A"/><ellipse cx="50" cy="55" rx="29" ry="8" fill="#F0C47C" stroke="#C48A3A"/>
-      <path d="M32 54 Q50 46 68 54 Q66 58 62 57 L61 64 Q59 66 58 63 L57 57 Q46 60 40 57 L39 62 Q37 64 36 61Z" fill="#C98B1D" opacity=".9"/><circle cx="54" cy="51" r="2" fill="#fff" opacity=".6"/>`; break;
+      g = `<g fill="${M}" stroke="${W}" stroke-width="2.4"><ellipse cx="50" cy="72" rx="34" ry="9"/><ellipse cx="50" cy="64" rx="33" ry="9"/><ellipse cx="50" cy="56" rx="32" ry="9"/><ellipse cx="50" cy="48" rx="31" ry="9"/></g>
+      <path d="M30 47 Q50 38 70 47 Q68 52 64 51 L63 60 Q61 63 59 60 L58 52 Q46 55 40 52 L39 58 Q37 61 35 58 L34 51 Q31 51 30 47Z" fill="${K}"/>`; break;
     case 'sambuusa':
-      g = `<g fill="#D4934A" stroke="#A8692B" stroke-width="1.2" stroke-linejoin="round"><polygon points="18,76 42,76 30,52"/><polygon points="58,76 82,76 70,52"/><polygon points="36,79 64,79 50,46"/></g><path d="M50 50 L44 74M50 50 L56 74" stroke="#E8B57A" stroke-width="1.2"/><circle cx="73" cy="88" r="0"/>`; break;
+      g = `<g fill="${M}" stroke="${W}" stroke-width="2.6" stroke-linejoin="round"><polygon points="12,78 42,78 27,48"/><polygon points="58,78 88,78 73,48"/><polygon points="32,82 68,82 50,40"/></g>
+      <path d="M50 46 L44 78M50 46 L56 78" stroke="${W}" stroke-width="1.6"/>`; break;
     case 'kackac':
-      g = `<g fill="#E3AB62" stroke="#B67A35" stroke-width="1.1"><rect x="24" y="58" width="18" height="16" rx="5" transform="rotate(-12 33 66)"/><rect x="58" y="58" width="18" height="16" rx="5" transform="rotate(14 67 66)"/><rect x="40" y="52" width="20" height="18" rx="6"/><rect x="42" y="66" width="18" height="14" rx="5" transform="rotate(6 51 73)"/></g><g fill="#fff"><circle cx="46" cy="58" r="1"/><circle cx="53" cy="61" r="1"/><circle cx="30" cy="64" r="1"/><circle cx="66" cy="63" r="1"/><circle cx="49" cy="72" r="1"/></g>`; break;
+      g = `<g fill="${M}" stroke="${W}" stroke-width="2.4"><rect x="20" y="56" width="22" height="20" rx="6" transform="rotate(-12 31 66)"/><rect x="58" y="56" width="22" height="20" rx="6" transform="rotate(14 69 66)"/><rect x="38" y="46" width="24" height="22" rx="7"/><rect x="39" y="63" width="22" height="18" rx="6" transform="rotate(6 50 72)"/></g>
+      <g fill="${W}"><circle cx="45" cy="54" r="1.4"/><circle cx="54" cy="58" r="1.4"/><circle cx="28" cy="63" r="1.4"/><circle cx="70" cy="62" r="1.4"/><circle cx="48" cy="73" r="1.4"/></g>`; break;
     case 'roll':
-      g = `<circle cx="50" cy="64" r="22" fill="#D79B55" stroke="#9A5F25"/><path d="M50 64 m-3 0 a3 3 0 1 1 6 0 a7 7 0 1 1 -14 0 a11 11 0 1 1 22 0 a15 15 0 1 1 -30 0" stroke="#9A5F25" stroke-width="2.4" fill="none"/><path d="M32 56 Q40 50 46 58 Q52 64 58 56 Q64 50 68 58" stroke="#FFF8EC" stroke-width="3" fill="none" stroke-linecap="round"/>`; break;
+      g = `<circle cx="50" cy="60" r="27" fill="${M}"/><path d="M50 60 m-3 0 a3 3 0 1 1 6 0 a8 8 0 1 1 -16 0 a13 13 0 1 1 26 0 a18 18 0 1 1 -36 0" stroke="${W}" stroke-width="3" fill="none"/>
+      <path d="M28 49 Q38 42 45 50 Q52 57 60 48 Q67 41 73 50" stroke="${K}" stroke-width="3.4" fill="none" stroke-linecap="round"/>`; break;
     case 'muffin':
-      g = `<polygon points="32,62 68,62 63,82 37,82" fill="#8A5A2E"/><path d="M38 63 l2 19M44 63l1 19M50 63v19M56 63l-1 19M62 63l-2 19" stroke="#6E4523" stroke-width="1"/><path d="M28 64 Q28 38 50 38 Q72 38 72 64Z" fill="#A8692B" stroke="#7A4A1E"/><g fill="#3A2318"><ellipse cx="42" cy="50" rx="3" ry="2"/><ellipse cx="56" cy="46" rx="3" ry="2"/><ellipse cx="60" cy="56" rx="3" ry="2"/><ellipse cx="47" cy="58" rx="3" ry="2"/></g>`; break;
+      g = `<polygon points="30,62 70,62 64,86 36,86" fill="${K}"/><path d="M37 63l2 23M44 63l1 23M50 63v23M56 63l-1 23M63 63l-2 23" stroke="${W}" stroke-width="1.6"/>
+      <path d="M25 64 Q25 34 50 34 Q75 34 75 64Z" fill="${M}" stroke="${W}" stroke-width="2.4"/><g fill="${K}"><ellipse cx="41" cy="48" rx="3.4" ry="2.4"/><ellipse cx="57" cy="44" rx="3.4" ry="2.4"/><ellipse cx="62" cy="55" rx="3.4" ry="2.4"/><ellipse cx="47" cy="57" rx="3.4" ry="2.4"/></g>`; break;
     case 'xalwo':
-      g = `<g stroke="#4A1A0C" stroke-width="1"><rect x="26" y="56" width="18" height="18" rx="3" fill="#7A2E16" transform="rotate(45 35 65)"/><rect x="56" y="56" width="18" height="18" rx="3" fill="#7A2E16" transform="rotate(45 65 65)"/><rect x="41" y="48" width="18" height="18" rx="3" fill="#8A3A1E" transform="rotate(45 50 57)"/></g><g fill="#fff" opacity=".35"><circle cx="47" cy="52" r="2"/><circle cx="32" cy="61" r="2"/><circle cx="62" cy="61" r="2"/></g><g fill="#C9B26A"><circle cx="50" cy="58" r="1.3"/><circle cx="35" cy="66" r="1.3"/><circle cx="65" cy="66" r="1.3"/></g>`; break;
+      g = `<g fill="${K}" stroke="${W}" stroke-width="2.4"><rect x="22" y="55" width="22" height="22" rx="4" transform="rotate(45 33 66)"/><rect x="56" y="55" width="22" height="22" rx="4" transform="rotate(45 67 66)"/><rect x="39" y="44" width="22" height="22" rx="4" transform="rotate(45 50 55)"/></g>
+      <g fill="${M}"><circle cx="50" cy="55" r="2"/><circle cx="33" cy="66" r="2"/><circle cx="67" cy="66" r="2"/></g>`; break;
     case 'bun':
-      g = `<circle cx="50" cy="62" r="21" fill="#D9A35C" stroke="#A86A2C"/><path d="M34 56 Q50 40 66 56 M32 66 Q50 52 68 66 M38 76 Q50 64 62 76" stroke="#B57A36" stroke-width="2.4" fill="none"/><g fill="#fff"><circle cx="44" cy="52" r="1.6"/><circle cx="56" cy="55" r="1.6"/><circle cx="48" cy="63" r="1.6"/><circle cx="58" cy="67" r="1.6"/><circle cx="41" cy="69" r="1.6"/></g>`; break;
-    case 'wrap': case 'wrap2': {
-      const fill = k === 'wrap' ? ['#7AAE46','#C8344F','#B9824A'] : ['#7AAE46','#E8C17A','#6B3A22'];
-      g = `<rect x="18" y="46" width="46" height="24" rx="12" fill="#E8CF9F" stroke="#C49A5A" transform="rotate(-8 41 58)"/><rect x="34" y="58" width="44" height="22" rx="11" fill="#EBD5A7" stroke="#C49A5A"/>
-      <ellipse cx="76" cy="69" rx="8" ry="11" fill="#F4E3C0" stroke="#C49A5A"/><circle cx="74" cy="65" r="3" fill="${fill[0]}"/><circle cx="78" cy="70" r="3" fill="${fill[1]}"/><circle cx="74" cy="73" r="2.6" fill="${fill[2]}"/>`; break; }
+      g = `<circle cx="50" cy="60" r="26" fill="${M}"/><path d="M30 54 Q50 34 70 54 M27 65 Q50 47 73 65 M34 77 Q50 61 66 77" stroke="${W}" stroke-width="3" fill="none"/>
+      <g fill="${K}"><circle cx="43" cy="49" r="2"/><circle cx="57" cy="52" r="2"/><circle cx="47" cy="61" r="2"/><circle cx="59" cy="65" r="2"/><circle cx="39" cy="69" r="2"/></g>`; break;
+    case 'wrap': case 'wrap2':
+      g = `<rect x="12" y="40" width="52" height="28" rx="14" fill="${M}" stroke="${W}" stroke-width="2.4" transform="rotate(-10 38 54)"/>
+      <rect x="30" y="56" width="50" height="28" rx="14" fill="${M}" stroke="${W}" stroke-width="2.4"/>
+      <ellipse cx="78" cy="70" rx="10" ry="14" fill="${W}" stroke="${M}" stroke-width="3"/>
+      <g fill="${K}"><circle cx="76" cy="64" r="3.4"/><circle cx="81" cy="71" r="3.2"/></g><circle cx="75" cy="76" r="3" fill="${M}"/>`; break;
     case 'sand': case 'sand2': case 'sand3': {
       const id = 'cl' + (++artN);
-      const L = k==='sand' ? ['#7AAE46','#C8344F','#F4C430','#E7A1A0'] : k==='sand2' ? ['#7AAE46','#D64545','#F1E6C8','#7AAE46'] : ['#E9D8A6','#F4C430','#B9A07A','#7AAE46'];
-      g = `<defs><clipPath id="${id}"><polygon points="20,78 56,78 38,38"/></clipPath></defs>
-      <polygon points="44,78 82,78 70,42" fill="#E9CF9A" stroke="#B9813E"/>
-      <g clip-path="url(#${id})"><rect x="10" y="30" width="60" height="60" fill="#F3DFB5"/><rect x="10" y="50" width="60" height="5" fill="${L[0]}"/><rect x="10" y="55" width="60" height="5" fill="${L[1]}"/><rect x="10" y="60" width="60" height="4" fill="${L[2]}"/><rect x="10" y="64" width="60" height="5" fill="${L[3]}"/></g>
-      <polygon points="20,78 56,78 38,38" fill="none" stroke="#B9813E" stroke-width="2.4" stroke-linejoin="round"/>`; break; }
+      g = `<polygon points="46,80 88,80 74,40" fill="${M}" stroke="${W}" stroke-width="2.4" stroke-linejoin="round"/>
+      <defs><clipPath id="${id}"><polygon points="12,80 58,80 35,32"/></clipPath></defs>
+      <g clip-path="url(#${id})"><rect x="0" y="20" width="70" height="70" fill="${M}"/>
+        <rect x="0" y="52" width="70" height="2" fill="${W}"/><rect x="0" y="54" width="70" height="5" fill="${K}"/><rect x="0" y="59" width="70" height="2" fill="${W}"/>
+        <rect x="0" y="61" width="70" height="4" fill="${M}"/><rect x="0" y="65" width="70" height="2" fill="${W}"/><rect x="0" y="67" width="70" height="4" fill="${K}"/><rect x="0" y="71" width="70" height="2" fill="${W}"/></g>
+      <polygon points="12,80 58,80 35,32" fill="none" stroke="${W}" stroke-width="2.4" stroke-linejoin="round"/>`; break; }
   }
   return `<svg class="art" viewBox="0 0 100 100" aria-hidden="true">${PLATE}${g}</svg>`;
 }
@@ -148,15 +160,30 @@ function artCake(s, c, t){
   <circle cx="58" cy="40" r="5" fill="#fff" stroke="#E6DAC6"/><circle cx="58" cy="35.5" r="3.2" fill="#B3263E"/>
   <rect x="22" y="52" width="56" height="28" fill="none" stroke="#3A2318" stroke-opacity=".12"/></svg>`;
 }
+/* One-colour "stamp" tiles for food and bottled drinks, in the brand palette (like the one-colour
+   stamp in the brand guide). The drawing is turned into two tones by the SVG filters in index.html. */
+const TILE = {
+  pastry:{ bg:'#E2D3B5', ink:'#0C361F' }, cakes:{ bg:'#3A2318', ink:'#E2D3B5' },
+  sandwiches:{ bg:'#0C361F', ink:'#F5F0E6' }, bottled:{ bg:'#EFE7D8', ink:'#3A2318' }
+};
+function tile(kind, drawing){
+  const t = TILE[kind];
+  const body = drawing.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '').replace(PLATE, '');
+  return `<svg class="art tile" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="${t.bg}"/>
+  <g ${kind === 'bottled' ? '' : `filter="url(#duo-${kind})"`} transform="translate(5 1) scale(.9)">${body}</g>
+  <use href="#camel" x="72" y="76" width="22" height="19.3" color="${t.ink}" opacity=".18"/></svg>`;
+}
+const SANDWICH_SHAPES = ['wrap','wrap2','sand','sand2','sand3','eggcroissant'];
 function art(spec){
+  if (typeof PHOTOS !== 'undefined' && PHOTOS[spec]) return `<img class="art photo" src="assets/cups/${PHOTOS[spec]}" alt="" loading="lazy" decoding="async">`;
   const [t, a, b] = spec.split(':');
   if (t === 'hot') return artHot(a);
   if (t === 'iced') return artIced(a, b);
   if (t === 'frappe') return artFrappe(a, b);
   if (t === 'smoothie') return artSmoothie(a, b);
-  if (t === 'bottle') return artBottle(a);
-  if (t === 'can') return artBottle('cola');
-  if (t === 'food') return artFood(a);
-  if (t === 'cake') { const p = spec.split(':'); return artCake(p[1], p[2], p[3]); }
+  if (t === 'bottle') return tile('bottled', artBottle(a));
+  if (t === 'can') return tile('bottled', artBottle('cola'));
+  if (t === 'food') return tile(SANDWICH_SHAPES.includes(a) ? 'sandwiches' : 'pastry', artFood(a));
+  if (t === 'cake') { const p = spec.split(':'); return tile('cakes', artCake(p[1], p[2], p[3])); }
   return '';
 }

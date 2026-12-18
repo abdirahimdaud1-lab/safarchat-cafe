@@ -581,3 +581,17 @@ select.inp{appearance:none;-webkit-appearance:none;background-image:url("data:im
 .aw-msg b{color:var(--milk)}
 .aw-spin{margin-top:32px;border-color:rgba(245,240,230,.2);border-top-color:var(--gold-2);width:44px;height:44px}
 a.mi{color:inherit;text-decoration:none}
+
+/* ---------- product photos & stamp tiles ---------- */
+.art.photo{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit;background:#EEEDEB}
+.art.tile{border-radius:inherit}
+.pa:has(> .art.photo),.pa:has(> .art.tile),.fa:has(> .art.photo),.fa:has(> .art.tile){padding:0}
+.pd-art:has(> .art.photo),.pd-art:has(> .art.tile){padding:0;overflow:hidden}
+.ad-art .art.photo,.d-art .art.photo,.fh-art .art.photo{border-radius:16px;box-shadow:0 10px 24px rgba(0,0,0,.18);height:auto;aspect-ratio:1;max-height:100%}
+.ad-art,.d-art,.fh-art{display:flex;align-items:center;justify-content:center}
+.ca .art.photo,.ra .art.photo{border-radius:8px}
+.ca:has(> .art.tile),.ra:has(> .art.tile){padding:0;overflow:hidden}
+.seg-size .cupi .art.photo{border-radius:8px;object-fit:contain;background:transparent;mix-blend-mode:multiply}
+.made-photo{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.pd-art:has(> .art.photo){background:#EEEDEB}
+.pd-art .art.photo{object-fit:contain}

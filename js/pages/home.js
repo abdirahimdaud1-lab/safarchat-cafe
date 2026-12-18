@@ -73,41 +73,13 @@ function R_home(){
   </div>
 
   <div class="made">
-    ${sceneSVG()}
+    <img class="made-photo" src="assets/cups/trio-green.jpg" alt="SafarChat Café cups in large, medium and small" loading="lazy">
     <div class="gut"><h2>Made for You</h2><p class="serif" style="font-size:20px;color:var(--sand);margin-top:4px">A Better Journey in Every Cup</p>
     <div class="rule">MOGADISHU</div><p class="slogan">SafarChat Café · Somali Tea &amp; Coffee House</p></div>
   </div>`;
   setupAds();
 }
 
-function sceneSVG(){
-  const stripes = Array.from({ length:10 }, (_, i) => `<rect x="${i*40}" y="0" width="40" height="26" fill="${i%2?'#F5F0E6':'#0C361F'}"/><path d="M${i*40} 26 q10 10 20 0 q10 10 20 0z" fill="${i%2?'#F5F0E6':'#0C361F'}"/>`).join('');
-  return `<svg class="scene" viewBox="0 0 400 280" role="img" aria-label="Illustration of a served table inside SafarChat Café">
-  <rect width="400" height="280" fill="#EADCC2"/>
-  <rect y="200" width="400" height="80" fill="#3A2318"/>
-  <rect y="196" width="400" height="6" fill="#5C3D2C"/>
-  <g transform="translate(26 44)"><path d="M0 150 V50 a46 46 0 0 1 92 0 V150z" fill="#0C361F"/><path d="M8 146 V52 a38 38 0 0 1 76 0 V146z" fill="#D9C4A0"/>
-    <circle cx="62" cy="62" r="12" fill="#F3D27A" opacity=".9"/><path d="M8 120 Q30 104 46 112 T84 104 V146 H8z" fill="#C9A978"/>
-    <path d="M30 146 V96 M30 96 q-14 -4 -18 4 M30 96 q-10 -12 -20 -8 M30 96 q8 -14 20 -10 M30 96 q14 -2 18 8 M30 96 q2 -14 -4 -20" stroke="#5C3D2C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-    <path d="M46 0 V146 M8 90 H84" stroke="#0C361F" stroke-width="3"/></g>
-  <g transform="translate(300 64)"><rect x="-8" y="-8" width="80" height="80" rx="6" fill="#5C3D2C"/><rect x="-3" y="-3" width="70" height="70" rx="3" fill="#F5F0E6"/><use href="#seal" x="2" y="2" width="60" height="60"/></g>
-  ${stripes}
-  <g stroke="#3A2318" stroke-width="1.5"><path d="M160 36 V70 M250 36 V58"/></g>
-  <circle cx="160" cy="92" r="34" fill="#F3D27A" opacity=".18"/><circle cx="250" cy="80" r="28" fill="#F3D27A" opacity=".16"/>
-  <path d="M146 70 h28 l8 16 h-44z" fill="#0C361F"/><ellipse cx="160" cy="87" rx="6" ry="3" fill="#FCE7A6"/>
-  <path d="M238 58 h24 l7 14 h-38z" fill="#9A4A2C"/><ellipse cx="250" cy="73" rx="5" ry="2.6" fill="#FCE7A6"/>
-  <ellipse cx="200" cy="206" rx="150" ry="16" fill="#2A170F" opacity=".5"/>
-  <rect x="70" y="190" width="260" height="14" rx="7" fill="#5C3D2C"/>
-  <rect x="80" y="186" width="240" height="8" rx="4" fill="#7A513B"/>
-  <path d="M120 186 h160 l-10 8 h-140z" fill="#D9C4A0" opacity=".9"/>
-  <rect x="190" y="204" width="20" height="70" fill="#4A2D20"/><rect x="150" y="268" width="100" height="8" rx="4" fill="#4A2D20"/>
-  <g transform="translate(112 118) scale(.72)">${artHot('green').replace('class="art"','width="100" height="100"')}</g>
-  <g transform="translate(176 138) scale(.5)">${artHot('brown').replace('class="art"','width="100" height="100"')}</g>
-  <g transform="translate(222 128) scale(.68)">${artFood('malawax').replace('class="art"','width="100" height="100"')}</g>
-  <g transform="translate(276 150) scale(.42)">${artFood('croissant').replace('class="art"','width="100" height="100"')}</g>
-  <g transform="translate(92 160)"><path d="M6 26 h14 l-2 -24 h-10z" fill="#F5F0E6" stroke="#D9C4A0"/><path d="M13 4 q-10 -14 -8 -26 M13 4 q6 -16 14 -22 M13 4 q-2 -18 2 -28" stroke="#1E5E3A" stroke-width="2" fill="none"/><circle cx="5" cy="-22" r="4" fill="#B8862F"/><circle cx="27" cy="-18" r="4" fill="#9A4A2C"/><circle cx="15" cy="-24" r="4" fill="#F5F0E6"/></g>
-  </svg>`;
-}
 let adTimer;
 function setupAds(){
   const tr = $('#adTrack'); if (!tr) return;

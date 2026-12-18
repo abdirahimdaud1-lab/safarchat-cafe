@@ -33,7 +33,7 @@ SETUP.md                Step-by-step server setup
 supabase/schema.sql     Database, security rules and server functions (run in Supabase SQL Editor)
 css/styles.css          Customer app styles (brand tokens at the top)
 css/staff.css           Staff screen styles
-assets/                 App icons (the logo is inline SVG in index.html: #seal circle icon, #camel head)
+assets/                 App icons; assets/cups/ = cup photos from the Brand Showcase (cold drinks tinted per drink)
 js/
   config.js             Supabase address + public key  ← fill in during setup
   core/api.js           Server calls and friendly error messages
@@ -44,6 +44,7 @@ js/
   core/time.js          Greeting, time zone, store hours
   core/cart-math.js     Cart preview totals (the server has the final say)
   data/menu.js          Menu categories (products come from the server)
+  data/photos.js        Which real cup photo (assets/cups/) each drink shows, keyed by its art code
   data/gifts.js         Gift occasions (prices checked by the server)
   data/regions.js       Somali regions and districts
   ui/overlays.js        Sheets, pages and toasts
