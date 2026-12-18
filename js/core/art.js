@@ -4,28 +4,40 @@
 let artN = 0;
 const xl = y => 30 + 6 * (y - 24) / 68;
 const trap = (y1, y2, i = 0) => { const a = xl(y1) + i, b = xl(y2) + i; return `${a},${y1} ${100 - a},${y1} ${100 - b},${y2} ${b},${y2}`; };
-const CUPS = { green:['#0C361F','#F5F0E6'], brown:['#3A2318','#F5F0E6'], sand:['#D9C4A0','#F5F0E6'], milk:['#F5F0E6','#0C361F'], clay:['#9A4A2C','#F5F0E6'], gold:['#B8862F','#F5F0E6'] };
+/* Hot paper cups from the brand showcase: plain cup, white lid, free-standing camel head (no circle).
+   Keys match the art codes stored with each product (e.g. 'hot:green'). */
+const CUPS = {
+  green:{ body:'#0C361F', logo:'#F5F0E6' },                      // dark green cup · off-white logo
+  brown:{ body:'#3A2318', logo:'#D9C4A0' },                      // dark brown cup · beige logo
+  sand:{ body:'#E2D3B5', logo:'#0C361F' },                       // beige cup · dark green logo
+  milk:{ body:'#FBFAF7', logo:'#0C361F', edge:true },            // white cup · dark green logo
+  clay:{ body:'#FBFAF7', logo:'#3A2318', edge:true },            // white cup · dark brown logo
+  gold:{ body:'#FBFAF7', logo:'#0C361F', edge:true, band:'#C9AE7E' } // banded cup · beige bands
+};
+/* Camel head at (x, y) with width w; dark green or off-white depending on what's behind it. */
+const camelMark = (x, y, w, color) => `<use href="#camel" x="${x}" y="${y}" width="${w}" height="${(w * 348 / 398).toFixed(2)}" color="${color}"/>`;
+const isDark = hex => { const n = parseInt(hex.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) < 140; };
+const markOn = hex => isDark(hex) ? '#F5F0E6' : '#0C361F';
 const PLATE = '<ellipse cx="50" cy="82" rx="45" ry="11" fill="#fff" stroke="#E6DAC6"/><ellipse cx="50" cy="81" rx="33" ry="7" fill="#F5F0E6"/>';
 const SHADOW = '<ellipse cx="50" cy="94" rx="22" ry="3" fill="#3A2318" opacity=".12"/>';
 
 function artHot(c){
-  // Brand paper cup (see cup collection in the brand guide): coloured sleeve, Camel Milk base band,
-  // white two-tier cap and the full camel seal. Camel Milk cups take a Safar Green band.
-  const [body, band] = CUPS[c] || CUPS.green;
-  const edge = c === 'milk' ? 'stroke="#E0D6C4" stroke-width=".8"' : '';
+  const k = CUPS[c] || CUPS.green;
+  const edge = k.edge ? 'stroke="#E2DCD1" stroke-width=".8"' : '';
   return `<svg class="art" viewBox="0 0 100 100" aria-hidden="true">${SHADOW}
   <g class="steam" fill="none" stroke="#B9A88F" stroke-width="2" stroke-linecap="round"><path d="M42 10c-3-3 3-5 0-9"/><path d="M50 10c-3-3 3-5 0-9"/><path d="M58 10c-3-3 3-5 0-9"/></g>
-  <path d="M27 27 L73 27 L66.5 92 L33.5 92 Z" fill="${body}" ${edge}/>
-  <path d="M32.3 80 L67.7 80 L66.5 92 L33.5 92 Z" fill="${band}"/>
-  <path d="M27 27 L34 27 L37.5 92 L33.5 92Z" fill="#000" opacity=".09"/>
-  <path d="M58 27 L64 27 L61 92 L57 92Z" fill="#fff" opacity=".07"/>
+  <path d="M27 27 L73 27 L66.5 92 L33.5 92 Z" fill="${k.body}" ${edge}/>
+  ${k.band ? `<path d="M27 27 L73 27 L72.6 31 L27.4 31Z" fill="${k.band}"/><path d="M33.1 86 L66.9 86 L66.5 92 L33.5 92Z" fill="${k.band}"/>` : ''}
+  <path d="M33.5 89.5 L66.5 89.5 L66.5 92 L33.5 92Z" fill="#000" opacity=".06"/>
+  <path d="M27 27 L34 27 L37.5 92 L33.5 92Z" fill="#000" opacity=".08"/>
+  <path d="M58 27 L64 27 L61 92 L57 92Z" fill="#fff" opacity=".08"/>
   <path d="M73 27 L66 27 L62.8 92 L66.5 92Z" fill="#000" opacity=".1"/>
   <rect x="25" y="26.5" width="50" height="2.4" rx="1.2" fill="#E6E0D5"/>
   <rect x="23.5" y="20.5" width="53" height="7.5" rx="3.75" fill="#FFFFFF" stroke="#D9D2C5" stroke-width=".8"/>
   <path d="M28.5 20.8 L30.8 13.2 Q31.3 11.6 33.2 11.6 L66.8 11.6 Q68.7 11.6 69.2 13.2 L71.5 20.8Z" fill="#FFFFFF" stroke="#D9D2C5" stroke-width=".8"/>
   <path d="M30.2 17.6 H69.8" stroke="#ECE6DC" stroke-width="1.1"/>
   <rect x="55.5" y="13.4" width="9" height="2.4" rx="1.2" fill="#D3CBBE"/>
-  <use href="#sealFull" x="33.5" y="37" width="33" height="33"/></svg>`;
+  ${camelMark(36, 43, 28, k.logo)}</svg>`;
 }
 function artIced(b, t, ice = true){
   return `<svg class="art" viewBox="0 0 100 100" aria-hidden="true">${SHADOW}
@@ -37,7 +49,7 @@ function artIced(b, t, ice = true){
   <polygon points="${trap(24,92)}" fill="#fff" fill-opacity=".16" stroke="#3A2318" stroke-opacity=".22" stroke-width="1.2"/>
   <polygon points="33,28 36.5,28 39.5,88 36.5,88" fill="#fff" opacity=".35"/>
   <rect x="25.5" y="19" width="49" height="7" rx="3.5" fill="#fff" stroke="#D9D2C5" stroke-width=".8"/>
-  <use href="#sealFull" x="40.5" y="63" width="19" height="19"/></svg>`;
+  ${camelMark(40.5, 64, 19, markOn(b))}</svg>`;
 }
 function artFrappe(c, d){
   return `<svg class="art" viewBox="0 0 100 100" aria-hidden="true">${SHADOW}
@@ -50,7 +62,7 @@ function artFrappe(c, d){
   <path d="M27 34 Q50 4 73 34" fill="#fff" fill-opacity=".22" stroke="#3A2318" stroke-opacity=".18" stroke-width="1"/>
   <polygon points="${trap(34,92)}" fill="#fff" fill-opacity=".14" stroke="#3A2318" stroke-opacity=".22" stroke-width="1.2"/>
   <polygon points="33,38 36.5,38 39.5,88 36.5,88" fill="#fff" opacity=".3"/>
-  <use href="#sealFull" x="40.5" y="64" width="19" height="19"/></svg>`;
+  ${camelMark(40.5, 65, 19, markOn(c))}</svg>`;
 }
 function artSmoothie(c, f){
   return `<svg class="art" viewBox="0 0 100 100" aria-hidden="true">${SHADOW}
@@ -60,7 +72,7 @@ function artSmoothie(c, f){
   <polygon points="${trap(24,92)}" fill="#fff" fill-opacity=".14" stroke="#3A2318" stroke-opacity=".22" stroke-width="1.2"/>
   <polygon points="33,30 36.5,30 39.5,88 36.5,88" fill="#fff" opacity=".3"/>
   <circle cx="70" cy="25" r="10" fill="${f}"/><circle cx="70" cy="25" r="7" fill="#fff" opacity=".35"/><path d="M70 18v14M63 25h14M65 20l10 10M75 20 65 30" stroke="${f}" stroke-width=".8"/>
-  <use href="#sealFull" x="40.5" y="63" width="19" height="19"/></svg>`;
+  ${camelMark(40.5, 64, 19, markOn(c))}</svg>`;
 }
 const BOTTLES = {
   w300:{liq:'#D6ECF7',cap:'#2A6FB0',lab:'#fff',txt:'300ml',tc:'#2A6FB0',short:1},

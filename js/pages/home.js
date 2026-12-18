@@ -90,7 +90,7 @@ function sceneSVG(){
     <circle cx="62" cy="62" r="12" fill="#F3D27A" opacity=".9"/><path d="M8 120 Q30 104 46 112 T84 104 V146 H8z" fill="#C9A978"/>
     <path d="M30 146 V96 M30 96 q-14 -4 -18 4 M30 96 q-10 -12 -20 -8 M30 96 q8 -14 20 -10 M30 96 q14 -2 18 8 M30 96 q2 -14 -4 -20" stroke="#5C3D2C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
     <path d="M46 0 V146 M8 90 H84" stroke="#0C361F" stroke-width="3"/></g>
-  <g transform="translate(300 64)"><rect x="-8" y="-8" width="80" height="80" rx="6" fill="#5C3D2C"/><rect x="-3" y="-3" width="70" height="70" rx="3" fill="#F5F0E6"/><use href="#sealFull" x="2" y="2" width="60" height="60"/></g>
+  <g transform="translate(300 64)"><rect x="-8" y="-8" width="80" height="80" rx="6" fill="#5C3D2C"/><rect x="-3" y="-3" width="70" height="70" rx="3" fill="#F5F0E6"/><use href="#seal" x="2" y="2" width="60" height="60"/></g>
   ${stripes}
   <g stroke="#3A2318" stroke-width="1.5"><path d="M160 36 V70 M250 36 V58"/></g>
   <circle cx="160" cy="92" r="34" fill="#F3D27A" opacity=".18"/><circle cx="250" cy="80" r="28" fill="#F3D27A" opacity=".16"/>

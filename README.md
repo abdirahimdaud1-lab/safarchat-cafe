@@ -1,6 +1,8 @@
 # SafarChat Café app
 
 Customer ordering app and staff screen for **SafarChat Café** (Dahab Tower, Mogadishu).
+Brand: the vector camel from *SafarChat Logo Variations* (circle icon for logo spots, the free-standing
+camel head on every cup, as in the *Brand Showcase*).
 
 - **Customers** (`index.html`): sign up / sign in with their phone number, order drinks and food for store pickup,
   car pickup or delivery, pay with EVC Plus, eDahab, Premier Wallet or Stars, collect Stars (2★ per $1, 100★ = $8),
@@ -31,7 +33,7 @@ SETUP.md                Step-by-step server setup
 supabase/schema.sql     Database, security rules and server functions (run in Supabase SQL Editor)
 css/styles.css          Customer app styles (brand tokens at the top)
 css/staff.css           Staff screen styles
-assets/                 Camel seal artwork and app icons
+assets/                 App icons (the logo is inline SVG in index.html: #seal circle icon, #camel head)
 js/
   config.js             Supabase address + public key  ← fill in during setup
   core/api.js           Server calls and friendly error messages

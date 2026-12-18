@@ -4,7 +4,7 @@
 function renderTabbar(){
   const T = [['home','Home',I.home],['rewards','Rewards',I.starO],['order','Order',''],['gifts','Gifts',I.gift],['account','Account',I.user]];
   $('#tabbar').innerHTML = T.map(([k, l, ic]) => k === 'order'
-    ? `<button class="tab tab-order ${ui.tab===k?'on':''}" data-act="tab" data-tab="order" aria-label="Order"><span class="orb"><svg viewBox="0 0 100 100"><use href="#sealFull"/></svg></span><span>Order</span></button>`
+    ? `<button class="tab tab-order ${ui.tab===k?'on':''}" data-act="tab" data-tab="order" aria-label="Order"><span class="orb"><svg viewBox="0 0 100 100"><use href="#seal"/></svg></span><span>Order</span></button>`
     : `<button class="tab ${ui.tab===k?'on':''}" data-act="tab" data-tab="${k}"><span class="ti">${k==='rewards' && ui.tab==='rewards' ? I.star : ic}</span><span>${l}</span></button>`).join('');
 }
 function go(tab){

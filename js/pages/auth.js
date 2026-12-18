@@ -24,7 +24,7 @@ function installTip(){
   const share = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;vertical-align:-3px"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>';
   return `<p class="aw-install">Use it like an app: tap ${share} <b>Share</b> in Safari, then <b>Add to Home Screen</b>.</p>`;
 }
-const brandBlock = () => `<svg class="aw-seal" viewBox="0 0 100 100" aria-hidden="true"><use href="#sealFull"/></svg>
+const brandBlock = () => `<svg class="aw-seal" viewBox="0 0 100 100" aria-hidden="true"><use href="#seal"/></svg>
   <h1 class="aw-word">SAFARCHAT</h1><div class="aw-cafe">CAFÉ</div>`;
 const pwField = (id, label, ph, ac) => `<label class="field"><span>${label}</span><span class="pw"><input class="inp" id="${id}" type="${AUTH.show[id] ? 'text' : 'password'}" placeholder="${ph}" autocomplete="${ac}"><button type="button" class="pw-eye" data-act="pwEye" data-id="${id}" aria-label="${AUTH.show[id] ? 'Hide' : 'Show'} password">${AUTH.show[id] ? eyeOff : eye}</button></span></label>`;
 const phoneField = (id, label) => `<label class="field"><span>${label}</span><span class="ph-in"><b>+252</b><input class="inp" id="${id}" inputmode="tel" placeholder="61 234 5678" autocomplete="tel-national" maxlength="20"></span></label>`;
