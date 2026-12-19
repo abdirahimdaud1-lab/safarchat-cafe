@@ -8,7 +8,7 @@ const A = {
   bell: () => openNotes(),
   readAll: () => { closeTop(); toast('All caught up'); },
   tiers: () => { ui.tiersOpen = !ui.tiersOpen; const b = $('.tier-tog'); b.setAttribute('aria-expanded', ui.tiersOpen); $('.tiers').hidden = !ui.tiersOpen; },
-  prodOrder: el => { closeAll(); go('order'); openProduct(el.dataset.id); },
+  prodOrder: el => { const id = el.dataset.id; needStore(() => { closeAll(); go('order'); setTimeout(() => openProduct(id), 120); }); },
   prod: el => openProduct(el.dataset.id),
   quick: el => needStore(() => { const p = PBY[el.dataset.id]; if (!p || p.available === false) return toast('Sold out today'); addToCart(defaultSel(p)); toast(`${p.name} added`); }),
   startMode: el => { closeAll(); go('order'); if (S.store) toast({ store:'Store Pickup', car:'Car Pickup', delivery:'Nearby Delivery' }[el.dataset.mode] + ' · choose at checkout'); },
@@ -16,10 +16,10 @@ const A = {
   pickStore: () => openStorePicker(),
   setStore: () => {
     S.store = 'dahab'; save();
-    const top = stack[stack.length - 1]; const after = top && top._after;
-    closeTop(); toast('Ordering from Dahab Tower');
-    if (ui.tab === 'order') R_order();
-    if (after) setTimeout(after, 200);
+    const after = ui.afterStore; ui.afterStore = null;
+    closeAll(); if (ui.tab !== 'order') go('order'); else R_order();
+    toast('Ordering from Dahab Tower');
+    if (after) setTimeout(after, 250);
   },
   otab: el => { ui.otab = el.dataset.k; ui.q = ''; R_order(); },
   osub: el => { ui.sub[ui.otab] = el.dataset.k; renderMenu(); },

@@ -59,17 +59,19 @@ function applyState(d){
   ME = p.id;
 }
 
-/* Cart, Stars-to-use and store choice stay on this phone until checkout. */
+/* Cart and Stars-to-use stay on this phone until checkout. The store is chosen afresh for
+   every order (each app visit, and again after an order is placed), so it is not restored. */
 function loadLocal(id){
   let v = null;
   try { v = JSON.parse(localStorage.getItem('safarchat.cart.' + id)); } catch (e) {}
-  v = v && Array.isArray(v.cart) ? v : { cart:[], useStars:0, store:null };
+  v = v && Array.isArray(v.cart) ? v : { cart:[], useStars:0 };
+  v.store = null;
   v.cart = v.cart.filter(c => PBY[c.pid]).map(c => Object.assign(c, { unit:unitPrice(PBY[c.pid], c.sel), name:PBY[c.pid].name }));
   return v;
 }
 function save(){
   if (!S) return;
-  try { localStorage.setItem('safarchat.cart.' + S.id, JSON.stringify({ cart:S.cart, useStars:S.useStars, store:S.store })); } catch (e) {}
+  try { localStorage.setItem('safarchat.cart.' + S.id, JSON.stringify({ cart:S.cart, useStars:S.useStars })); } catch (e) {}
 }
 
 /* Reload everything for the signed-in person (after any change, and on live updates). */

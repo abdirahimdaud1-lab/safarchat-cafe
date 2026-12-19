@@ -18,13 +18,13 @@ function topBtns(){
   const unread = S.notes.filter(n => !n.read).length;
   const n = cartCount();
   return `<div class="top-actions">
-    <button class="co-pill js-co" data-act="cart" ${n ? '' : 'hidden'} aria-label="Checkout, ${n} items">Checkout<span class="num js-cc" data-n="${n}">${n}</span></button>
+    <button class="co-pill js-co" data-act="cart" aria-label="Checkout, ${n} items">Checkout<span class="num js-cc" data-n="${n}">${n}</span></button>
     <button class="icon-btn" data-act="cart" aria-label="Cart, ${cartCount()} items">${I.suitcase}<span class="badge js-cc" data-n="${cartCount()}">${cartCount()}</span></button>
     <button class="icon-btn" data-act="bell" aria-label="Notifications">${I.bell}${unread ? '<span class="dot js-dot"></span>' : ''}</button></div>`;
 }
 function refreshBadges(){
   $$('.js-cc').forEach(b => { b.textContent = cartCount(); b.dataset.n = cartCount(); });
-  $$('.js-co').forEach(b => { b.hidden = !cartCount(); b.setAttribute('aria-label', `Checkout, ${cartCount()} items`); });
+  $$('.js-co').forEach(b => b.setAttribute('aria-label', `Checkout, ${cartCount()} items`));
   const unread = S.notes.filter(n => !n.read).length;
   $$('[data-act="bell"]').forEach(b => { const d = b.querySelector('.dot'); if (unread && !d) b.insertAdjacentHTML('beforeend','<span class="dot"></span>'); if (!unread && d) d.remove(); });
   const bar = $('#cartBar'); if (bar) renderCartBar();

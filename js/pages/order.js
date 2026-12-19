@@ -3,14 +3,11 @@
 
 function R_order(){
   const el = $('#s-order');
-  /* No store yet: a calm, empty page whose only job is choosing the store. */
+  /* No store yet: an empty page that only asks for the store. */
   if (!S.store){
     el.innerHTML = `<div class="shd gut"><div class="shd-row"><h1>Order</h1>${topBtns()}</div></div>
       <div class="gut choose-store">
-        <span class="cs-ic">${I.store}</span>
-        <h2>Choose a store</h2>
-        <p>Pick the SafarChat store you’d like to order from to see its menu.</p>
-        <button class="btn btn-green btn-block" data-act="pickStore">Choose store</button>
+        <button class="cs-btn" data-act="pickStore"><span class="cs-ic">${I.store}</span><b>Choose a store</b><span class="chev">${I.chevR}</span></button>
       </div>`;
     return;
   }
@@ -57,17 +54,18 @@ function renderMenu(){
 function renderCartBar(){
   const w = $('#cartBarWrap'); if (!w) return;
   const n = cartCount();
-  w.innerHTML = n ? `<button class="cart-bar" id="cartBar" data-act="cart"><span style="text-align:left"><b>${n} item${n>1?'s':''} in your order</b><br><span class="num">${money(cartSub())} before tax</span></span><span class="btn btn-gold btn-sm">Checkout</span></button>` : '';
+  const th = S.cart.slice(0, 3).map(c => `<span class="cb-th">${art(PBY[c.pid])}</span>`).join('') + (S.cart.length > 3 ? `<span class="cb-th cb-more">+${S.cart.length - 3}</span>` : '');
+  w.innerHTML = n ? `<button class="cart-bar" id="cartBar" data-act="cart"><span class="cb-ths">${th}</span><span class="cb-t"><b>${n} item${n>1?'s':''}</b><span class="num">${money(cartSub())}</span></span><span class="btn btn-gold btn-sm">Checkout</span></button>` : '';
 }
-function openStorePicker(after){
+function openStorePicker(){
   const open = storeOpen();
-  const el = sheet('Choose a store', `
-    <button class="store ${S.store==='dahab'?'on':''}" data-act="setStore"><span class="sa">${seal()}</span><span>
-      <b>${esc(STORE.name)}</b><p>${esc(STORE.addr)}</p>
-      <span class="meta"><span class="pill ${open?'pill-ok':'pill-bad'}">${open?'● Open now':'● Closed'}</span><span>${I.clock.replace('<svg','<svg width="14" height="14" style="vertical-align:-2px"')} ${storeHours()}</span><span>${STORE.dist}</span></span>
+  const stores = [STORE];
+  page('Choose a store', `<p class="eyebrow st-count">Available stores · ${stores.length}</p>
+    ${stores.map(st => `<button class="store ${S.store==='dahab'?'on':''}" data-act="setStore"><span class="sa">${seal()}</span><span>
+      <b>${esc(st.name)}</b><p>${esc(st.addr)}</p>
+      <span class="meta"><span class="pill ${open?'pill-ok':'pill-bad'}">${open?'● Open now':'● Closed'}</span><span>${I.clock.replace('<svg','<svg width="14" height="14" style="vertical-align:-2px"')} ${storeHours()}</span><span>${st.dist}</span></span>
       <span class="feats"><span class="pill pill-grey">Store pickup</span><span class="pill pill-grey">Car pickup</span><span class="pill pill-grey">Nearby delivery</span></span>
-    </span></button>
-    <p class="foot-note">More SafarChat stores are coming soon.</p>`, '', { pre:'<div class="sp-small">Available stores</div>' });
-  $('h2', el).className = 'sp-big';
-  el._after = after;
+      <span class="st-go">Order from this store ${I.chevR}</span>
+    </span></button>`).join('')}
+    <p class="foot-note">More SafarChat stores are coming soon.</p>`);
 }

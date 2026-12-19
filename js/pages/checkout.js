@@ -129,7 +129,7 @@ async function doPay(){
   const p = Object.assign(orderPayload(), { expected_total:CO.quote.total, plate:CO.plate.trim(), pay_ref:(CO.ref || '').trim() });
   try {
     const o = await API.call('place_order', { p });
-    S.cart = []; S.useStars = 0; save();
+    S.cart = []; S.useStars = 0; S.store = null; save();
     await refreshState().catch(() => {});
     closeAll();
     setTimeout(() => showOrderPlaced(mapOrder(o)), 340);

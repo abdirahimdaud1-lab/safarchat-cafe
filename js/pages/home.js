@@ -35,9 +35,9 @@ function R_home(){
   const last = S.orders[0];
   el.innerHTML = `<div class="gut">
     <div class="home-top">
+      ${topBtns()}
       <div class="greet"><h1><span class="js-greet">${greeting(d)}</span>,<br>${esc(S.user.name.split(' ')[0] || 'friend')}</h1>
         <div class="loc">${I.pin}<span>${esc(place())}</span><span aria-hidden="true">·</span><span class="js-clock num">${d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}</span></div></div>
-      ${topBtns()}
     </div>
     ${starCardHTML()}
 

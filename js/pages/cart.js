@@ -2,7 +2,7 @@
 'use strict';
 
 function openCart(){
-  const el = sheet('Review your order', '', '', { pre:`<div class="eyebrow">${S.store ? 'Dahab Tower · Mogadishu' : 'No store selected'}</div>` });
+  const el = sheet('Review your order', '', '', { pre:`<div class="eyebrow">${S.store ? 'Dahab Tower · Mogadishu' : 'You’ll choose a store next'}</div>` });
   el._cart = true;
   renderCart(el);
 }
